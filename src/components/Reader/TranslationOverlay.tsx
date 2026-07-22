@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { useOverlayStore, type OverlayRegionData, type OverlayStyle, type OverlayConfig, type DisplayMode } from '../../stores/overlayStore';
+import { useOverlayStore, type OverlayRegionData, type OverlayStyle, type OverlayConfig, type DisplayMode, type PageDisplayMode } from '../../stores/overlayStore';
 
 interface TranslationOverlayProps {
   pageWidth: number;
@@ -331,6 +331,33 @@ export const OverlayModeSelector: React.FC = () => {
           </button>
         </>
       )}
+    </div>
+  );
+};
+
+/** Page display mode selector (Original / Overlay / Clean Bubble / Clean Bubble+Overlay) */
+export const PageDisplayModeSelector: React.FC = () => {
+  const { pageDisplayMode, setPageDisplayMode } = useOverlayStore();
+
+  const displayModes: Array<{ value: PageDisplayMode; label: string; icon: string }> = [
+    { value: 'original', label: 'Original', icon: '🖼' },
+    { value: 'overlay', label: 'Overlay', icon: '🔤' },
+    { value: 'clean_bubble', label: 'Clean', icon: '✨' },
+    { value: 'clean_bubble_overlay', label: 'Clean+Over', icon: '🌟' },
+  ];
+
+  return (
+    <div className="page-mode-selector">
+      {displayModes.map((mode) => (
+        <button
+          key={mode.value}
+          className={`reader-btn ${pageDisplayMode === mode.value ? 'reader-btn-active' : ''}`}
+          onClick={() => setPageDisplayMode(mode.value)}
+          title={mode.label}
+        >
+          {mode.icon}
+        </button>
+      ))}
     </div>
   );
 };

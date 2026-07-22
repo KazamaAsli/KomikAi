@@ -7,6 +7,7 @@ use crate::config::AppConfig;
 use crate::error::AppResult;
 use std::sync::atomic::AtomicBool;
 
+use crate::image_processing::engine::ImageProcessingEngine;
 use crate::overlay::renderer::OverlayRenderer;
 use crate::services::{
     BookmarkService, BubbleService, HistoryService, ImportEngineService, LibraryService,
@@ -48,6 +49,9 @@ pub struct AppState {
 
     // Overlay Engine
     pub overlay: Arc<OverlayRenderer>,
+
+    // Image Processing Engine
+    pub image_processing: Arc<ImageProcessingEngine>,
 }
 
 impl AppState {
@@ -98,6 +102,10 @@ impl AppState {
             crate::overlay::style::OverlayStyle::default(),
         ));
 
+        let image_processing = Arc::new(ImageProcessingEngine::new(
+            crate::image_processing::config::ImageProcessingConfig::default(),
+        ));
+
         Ok(Self {
             config,
             db,
@@ -116,6 +124,7 @@ impl AppState {
             translation,
             translation_cancel: Arc::new(AtomicBool::new(false)),
             overlay,
+            image_processing,
         })
     }
 

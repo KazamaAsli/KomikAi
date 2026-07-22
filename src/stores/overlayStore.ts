@@ -3,6 +3,10 @@ import { invoke } from '@tauri-apps/api/core';
 
 // ─── Types ────────────────────────────────────────────────────────────────
 
+export type DisplayMode = 'OverlayOnly' | 'SemiTransparent' | 'BackgroundBox' | 'Debug';
+
+export type PageDisplayMode = 'original' | 'overlay' | 'clean_bubble' | 'clean_bubble_overlay';
+
 export interface OverlayRegionData {
   region_id: number;
   region_index: number;
@@ -96,8 +100,6 @@ export interface OverlayStyle {
   letter_spacing: number;
 }
 
-export type DisplayMode = 'OverlayOnly' | 'SemiTransparent' | 'BackgroundBox' | 'Debug';
-
 export interface OverlayConfig {
   display_mode: DisplayMode;
   enabled: boolean;
@@ -108,6 +110,34 @@ export interface OverlayConfig {
   letter_spacing: number;
   padding: number;
   max_scale_reduction: number;
+}
+
+export interface ImageProcessingConfig {
+  enabled: boolean;
+  backend: string;
+  mask_padding: number;
+  edge_smoothing_radius: number;
+  noise_reduction: boolean;
+  anti_alias: boolean;
+  preserve_bubble_outlines: boolean;
+  mask_feather: number;
+  max_processing_dimension: number;
+  cache_enabled: boolean;
+}
+
+export interface ImageProcessingResult {
+  success: boolean;
+  stats: {
+    mask_generation_time_ms: number;
+    inpainting_time_ms: number;
+    blending_time_ms: number;
+    total_processing_time_ms: number;
+    cache_hit: boolean;
+    memory_estimate_bytes: number;
+    backend_used: string;
+  };
+  error: string | null;
+  debug_data: object | null;
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────
@@ -122,6 +152,12 @@ interface OverlayState {
   autoHide: boolean;
   showDebugPanel: boolean;
 
+  // Image Processing
+  pageDisplayMode: PageDisplayMode;
+  imageProcessingConfig: ImageProcessingConfig | null;
+  isProcessingImage: boolean;
+  imageProcessingResult: ImageProcessingResult | null;
+
   // Actions
   loadOverlayData: (pageId: number, pageWidth: number, pageHeight: number) => Promise<void>;
   loadConfig: () => Promise<void>;
@@ -134,6 +170,13 @@ interface OverlayState {
   toggleDebugPanel: () => void;
   clearOverlayData: () => void;
   clearCache: () => Promise<void>;
+
+  // Image Processing Actions
+  setPageDisplayMode: (mode: PageDisplayMode) => void;
+  loadImageProcessingConfig: () => Promise<void>;
+  updateImageProcessingConfig: (config: Partial<ImageProcessingConfig>) => Promise<void>;
+  processPageImage: (pageId: number, pageHash: string, displayMode: PageDisplayMode) => Promise<void>;
+  clearImageProcessingCache: () => Promise<void>;
 }
 
 export const useOverlayStore = create<OverlayState>((set, get) => ({
@@ -145,6 +188,12 @@ export const useOverlayStore = create<OverlayState>((set, get) => ({
   displayMode: 'SemiTransparent',
   autoHide: false,
   showDebugPanel: false,
+
+  // Image Processing
+  pageDisplayMode: 'original',
+  imageProcessingConfig: null,
+  isProcessingImage: false,
+  imageProcessingResult: null,
 
   loadOverlayData: async (pageId: number, pageWidth: number, pageHeight: number) => {
     set({ isLoading: true });
@@ -232,6 +281,56 @@ export const useOverlayStore = create<OverlayState>((set, get) => ({
       console.log('Overlay cache cleared');
     } catch (e) {
       console.error('Failed to clear overlay cache:', e);
+    }
+  },
+
+  // Image Processing Actions
+  setPageDisplayMode: (mode: PageDisplayMode) => {
+    set({ pageDisplayMode: mode });
+  },
+
+  loadImageProcessingConfig: async () => {
+    try {
+      const config = await invoke<ImageProcessingConfig>('get_image_processing_config');
+      set({ imageProcessingConfig: config });
+    } catch (e) {
+      console.error('Failed to load image processing config:', e);
+    }
+  },
+
+  updateImageProcessingConfig: async (partial: Partial<ImageProcessingConfig>) => {
+    const current = get().imageProcessingConfig;
+    if (!current) return;
+    const updated = { ...current, ...partial };
+    try {
+      await invoke<void>('update_image_processing_config', { config: updated });
+      set({ imageProcessingConfig: updated });
+    } catch (e) {
+      console.error('Failed to update image processing config:', e);
+    }
+  },
+
+  processPageImage: async (pageId: number, pageHash: string, displayMode: PageDisplayMode) => {
+    set({ isProcessingImage: true });
+    try {
+      const result = await invoke<ImageProcessingResult>('process_page_image', {
+        pageId,
+        pageHash,
+        displayMode,
+      });
+      set({ imageProcessingResult: result, isProcessingImage: false });
+    } catch (e) {
+      console.error('Failed to process page image:', e);
+      set({ isProcessingImage: false });
+    }
+  },
+
+  clearImageProcessingCache: async () => {
+    try {
+      await invoke<void>('clear_image_processing_cache');
+      console.log('Image processing cache cleared');
+    } catch (e) {
+      console.error('Failed to clear image processing cache:', e);
     }
   },
 }));

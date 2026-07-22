@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback, useRef, useState, useMemo } from 'react';
 import { useReaderStore } from '../../stores/readerStore';
 import { PageView } from './PageView';
-import { OverlayModeSelector, OverlayDebugPanel } from './TranslationOverlay';
+import { OverlayModeSelector, OverlayDebugPanel, PageDisplayModeSelector } from './TranslationOverlay';
 import { useOverlayStore } from '../../stores/overlayStore';
 import type { Bookmark } from '../../types';
 
@@ -544,6 +544,8 @@ export const ReaderView: React.FC = () => {
       </div>
       {ZoomSlider}
       <div className="reader-separator" />
+      <div className="reader-separator" />
+      <PageDisplayModeSelector />
       <div className="reader-separator" />
       <OverlayModeSelector />
       <div className="reader-separator" />

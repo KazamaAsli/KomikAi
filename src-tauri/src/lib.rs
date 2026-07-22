@@ -3,6 +3,7 @@ pub mod commands;
 pub mod config;
 pub mod db;
 pub mod error;
+pub mod image_processing;
 pub mod infrastructure;
 pub mod logging;
 pub mod models;
@@ -41,6 +42,15 @@ pub async fn run() -> AppResult<()> {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            // Image Processing
+            crate::commands::process_page_image,
+            crate::commands::generate_page_mask,
+            crate::commands::get_image_processing_config,
+            crate::commands::update_image_processing_config,
+            crate::commands::clear_image_processing_cache,
+            crate::commands::get_image_processing_cache_stats,
+            crate::commands::cancel_image_processing,
+            crate::commands::get_inpainting_backends,
             // Overlay
             crate::commands::get_overlay_data,
             crate::commands::get_overlay_config,
