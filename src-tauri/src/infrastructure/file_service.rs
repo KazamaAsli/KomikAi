@@ -1,6 +1,6 @@
-use std::path::{Path, PathBuf};
 use crate::error::AppResult;
 use crate::infrastructure::archive_reader::get_reader;
+use std::path::{Path, PathBuf};
 
 /// Information about a single page in an archive
 pub struct PageInfo {
@@ -35,7 +35,12 @@ impl FileService {
                 e.path()
                     .extension()
                     .and_then(|ext| ext.to_str())
-                    .map(|ext| matches!(ext.to_lowercase().as_str(), "jpg" | "jpeg" | "png" | "webp" | "bmp"))
+                    .map(|ext| {
+                        matches!(
+                            ext.to_lowercase().as_str(),
+                            "jpg" | "jpeg" | "png" | "webp" | "avif" | "bmp"
+                        )
+                    })
                     .unwrap_or(false)
             })
             .collect();
@@ -51,7 +56,7 @@ impl FileService {
         for entry in dir_entries {
             let meta = entry.metadata().ok();
             entries.push(PageInfo {
-                width: None,  // Would need image crate to read dimensions
+                width: None, // Would need image crate to read dimensions
                 height: None,
                 file_size: meta.map(|m| m.len() as i64),
                 entry_name: entry.file_name().to_string_lossy().to_string(),
@@ -74,13 +79,14 @@ impl FileService {
                     .and_then(|e| e.to_str())
                     .map(|e| e.to_lowercase())
                     .unwrap_or_default();
-                matches!(ext.as_str(), "jpg" | "jpeg" | "png" | "webp" | "bmp" | "gif")
+                matches!(
+                    ext.as_str(),
+                    "jpg" | "jpeg" | "png" | "webp" | "avif" | "bmp" | "gif"
+                )
             })
             .collect();
 
-        image_entries.sort_by(|a, b| {
-            natural_sort::natural_cmp(&a.name, &b.name)
-        });
+        image_entries.sort_by(|a, b| natural_sort::natural_cmp(&a.name, &b.name));
 
         Ok(image_entries
             .into_iter()
@@ -107,7 +113,9 @@ pub async fn extract_page_from_archive(
     }
 
     let reader = get_reader(format)?;
-    reader.extract_page(archive_path, page_number, output_path).await?;
+    reader
+        .extract_page(archive_path, page_number, output_path)
+        .await?;
 
     Ok(output_path.to_path_buf())
 }
@@ -172,12 +180,10 @@ mod natural_sort {
                         }
 
                         match a_num.len().cmp(&b_num.len()) {
-                            Ordering::Equal => {
-                                match a_num.cmp(&b_num) {
-                                    Ordering::Equal => continue,
-                                    ord => return ord,
-                                }
-                            }
+                            Ordering::Equal => match a_num.cmp(&b_num) {
+                                Ordering::Equal => continue,
+                                ord => return ord,
+                            },
                             ord => return ord,
                         }
                     } else if ac != bc {

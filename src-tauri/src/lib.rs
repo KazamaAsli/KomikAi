@@ -1,3 +1,4 @@
+pub mod bubble_detection;
 pub mod commands;
 pub mod config;
 pub mod db;
@@ -5,8 +6,11 @@ pub mod error;
 pub mod infrastructure;
 pub mod logging;
 pub mod models;
+pub mod ocr;
+pub mod overlay;
 pub mod services;
 pub mod state;
+pub mod translation;
 
 use error::AppResult;
 use state::AppState;
@@ -37,6 +41,14 @@ pub async fn run() -> AppResult<()> {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            // Overlay
+            crate::commands::get_overlay_data,
+            crate::commands::get_overlay_config,
+            crate::commands::update_overlay_config,
+            crate::commands::get_overlay_style,
+            crate::commands::update_overlay_style,
+            crate::commands::get_overlay_cache_stats,
+            crate::commands::clear_overlay_cache,
             // Library
             crate::commands::list_comics,
             crate::commands::get_comic,
@@ -45,16 +57,56 @@ pub async fn run() -> AppResult<()> {
             crate::commands::list_series,
             crate::commands::create_series,
             crate::commands::get_series_comics,
+            crate::commands::scan_library_folder,
+            crate::commands::rescan_library_folder,
+            crate::commands::toggle_favorite,
+            crate::commands::update_comic_metadata,
             // Reader
             crate::commands::get_pages_metadata,
             crate::commands::get_page_image,
             // Bookmark
             crate::commands::get_bookmarks,
+            crate::commands::get_all_bookmarks,
             crate::commands::add_bookmark,
             crate::commands::remove_bookmark,
             // History
             crate::commands::get_recent_history,
             crate::commands::update_reading_progress,
+            // Cache
+            crate::commands::cleanup_cache,
+            // Import Engine
+            crate::commands::batch_import_folder,
+            crate::commands::batch_import_cbz,
+            crate::commands::cancel_import,
+            crate::commands::get_import_history,
+            // OCR Engine
+            crate::commands::run_ocr_on_page,
+            crate::commands::run_ocr_on_comic,
+            crate::commands::get_ocr_results,
+            crate::commands::get_ocr_debug,
+            crate::commands::get_ocr_comic_stats,
+            crate::commands::cancel_ocr,
+            crate::commands::update_ocr_config,
+            crate::commands::get_ocr_backend_info,
+            // Bubble Detection Engine
+            crate::commands::detect_bubbles_on_page,
+            crate::commands::detect_bubbles_on_comic,
+            crate::commands::get_bubble_debug,
+            crate::commands::get_page_bubbles,
+            crate::commands::cancel_bubble_detection,
+            crate::commands::update_bubble_config,
+            // Translation Engine
+            crate::commands::translate_text,
+            crate::commands::translate_page,
+            crate::commands::translate_comic,
+            crate::commands::get_page_translations,
+            crate::commands::get_translation_queue,
+            crate::commands::pause_translation,
+            crate::commands::resume_translation,
+            crate::commands::cancel_translation,
+            crate::commands::get_translation_stats,
+            crate::commands::clear_translation_cache,
+            crate::commands::update_translation_provider,
             // Search & Settings
             crate::commands::search_comics,
             crate::commands::get_settings,

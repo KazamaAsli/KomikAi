@@ -7,9 +7,11 @@ use crate::models::*;
 #[async_trait]
 pub trait BookmarkService {
     async fn get_bookmarks(&self, comic_id: i64) -> AppResult<Vec<BookmarkDTO>>;
+    async fn get_all_bookmarks(&self) -> AppResult<Vec<BookmarkDTO>>;
     async fn add_bookmark(&self, create: BookmarkCreate) -> AppResult<Bookmark>;
     async fn remove_bookmark(&self, bookmark_id: i64) -> AppResult<()>;
-    async fn update_bookmark_label(&self, bookmark_id: i64, label: Option<String>) -> AppResult<()>;
+    async fn update_bookmark_label(&self, bookmark_id: i64, label: Option<String>)
+        -> AppResult<()>;
 }
 
 pub struct BookmarkServiceImpl {
@@ -38,6 +40,19 @@ impl BookmarkService for BookmarkServiceImpl {
         Ok(bookmarks)
     }
 
+    async fn get_all_bookmarks(&self) -> AppResult<Vec<BookmarkDTO>> {
+        let bookmarks = sqlx::query_as::<_, BookmarkDTO>(
+            r#"SELECT b.id, b.comic_id, b.page_number, b.label, c.title as comic_title, b.created_at
+               FROM bookmarks b
+               JOIN comics c ON b.comic_id = c.id
+               ORDER BY b.created_at DESC
+               LIMIT 100"#,
+        )
+        .fetch_all(&self.db)
+        .await?;
+        Ok(bookmarks)
+    }
+
     async fn add_bookmark(&self, create: BookmarkCreate) -> AppResult<Bookmark> {
         let bookmark = sqlx::query_as::<_, Bookmark>(
             r#"INSERT INTO bookmarks (comic_id, page_number, label)
@@ -61,7 +76,11 @@ impl BookmarkService for BookmarkServiceImpl {
         Ok(())
     }
 
-    async fn update_bookmark_label(&self, bookmark_id: i64, label: Option<String>) -> AppResult<()> {
+    async fn update_bookmark_label(
+        &self,
+        bookmark_id: i64,
+        label: Option<String>,
+    ) -> AppResult<()> {
         sqlx::query("UPDATE bookmarks SET label = ?, updated_at = datetime('now') WHERE id = ?")
             .bind(label)
             .bind(bookmark_id)

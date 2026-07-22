@@ -63,13 +63,11 @@ impl ReaderService for ReaderServiceImpl {
         }
 
         // Need to extract from archive - get comic info
-        let comic = sqlx::query_as::<_, Comic>(
-            "SELECT * FROM comics WHERE id = ?",
-        )
-        .bind(comic_id)
-        .fetch_optional(&self.db)
-        .await?
-        .ok_or(AppError::ComicNotFound(comic_id))?;
+        let comic = sqlx::query_as::<_, Comic>("SELECT * FROM comics WHERE id = ?")
+            .bind(comic_id)
+            .fetch_optional(&self.db)
+            .await?
+            .ok_or(AppError::ComicNotFound(comic_id))?;
 
         let comic_path = Path::new(&comic.file_path);
 

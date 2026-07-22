@@ -92,11 +92,7 @@ impl Default for AppConfig {
     fn default() -> Self {
         let app_data_dir = directories::ProjectDirs::from("com", "komik-ai", "KomikAI")
             .map(|d| d.data_dir().to_path_buf())
-            .unwrap_or_else(|| {
-                std::path::PathBuf::from(".")
-                    .join("data")
-                    .join("komik-ai")
-            });
+            .unwrap_or_else(|| std::path::PathBuf::from(".").join("data").join("komik-ai"));
 
         let database_path = app_data_dir.join("database").join("comic_reader.db");
         let library_cache_dir = app_data_dir.join("library");

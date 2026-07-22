@@ -9,10 +9,7 @@ pub enum AppError {
     ComicNotFound(i64),
 
     #[error("Page not found: comic={comic_id}, page={page_number}")]
-    PageNotFound {
-        comic_id: i64,
-        page_number: u32,
-    },
+    PageNotFound { comic_id: i64, page_number: u32 },
 
     #[error("Validation error: {0}")]
     ValidationError(String),

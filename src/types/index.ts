@@ -13,10 +13,25 @@ export interface ComicDTO {
   author: string | null;
   genre: string | null;
   cover_thumb_path: string | null;
+  is_favorite: boolean;
+  file_hash: string | null;
+  volume: string | null;
+  chapter: string | null;
+  language: string | null;
   last_read_page: number | null;
   bookmark_count: number;
   added_at: string;
   updated_at: string;
+}
+
+export interface ComicMetadataUpdate {
+  title?: string | null;
+  author?: string | null;
+  genre?: string | null;
+  volume?: string | null;
+  chapter?: string | null;
+  language?: string | null;
+  series_id?: number | null;
 }
 
 export interface Series {
@@ -124,7 +139,42 @@ export interface ImportProgress {
   completed: number;
   total: number;
   current_file: string;
-  status: 'Scanning' | 'Processing' | 'Complete' | { Error: string };
+  status: 'Scanning' | 'Processing' | 'Complete' | 'Cancelled' | { Error: string };
+  elapsed_secs?: number;
+  estimated_remaining_secs?: number;
+}
+
+export interface DetailedImportProgress {
+  comic_id?: number;
+  source_path: string;
+  total_pages: number;
+  imported_pages: number;
+  skipped_pages: number;
+  corrupt_pages: number;
+  current_file: string;
+  status: 'Scanning' | 'Processing' | 'Complete' | 'Cancelled' | { Error: string };
+  elapsed_secs: number;
+  estimated_remaining_secs?: number;
+  file_hash?: string;
+}
+
+export interface ImportHistoryDTO {
+  id: number;
+  source_path: string;
+  comic_id?: number;
+  comic_title?: string;
+  file_hash?: string;
+  file_format: string;
+  total_pages: number;
+  imported_pages: number;
+  skipped_pages: number;
+  corrupt_pages: number;
+  file_size?: number;
+  status: string;
+  error_message?: string;
+  started_at: string;
+  finished_at?: string;
+  created_at: string;
 }
 
 export interface ProcessingStatus {

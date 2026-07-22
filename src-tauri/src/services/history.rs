@@ -66,13 +66,11 @@ impl HistoryService for HistoryServiceImpl {
         .await
         .unwrap_or(0);
 
-        let page_count: i64 = sqlx::query_scalar(
-            "SELECT page_count FROM comics WHERE id = ?",
-        )
-        .bind(comic_id)
-        .fetch_one(&self.db)
-        .await
-        .unwrap_or(0);
+        let page_count: i64 = sqlx::query_scalar("SELECT page_count FROM comics WHERE id = ?")
+            .bind(comic_id)
+            .fetch_one(&self.db)
+            .await
+            .unwrap_or(0);
 
         let completed = page_number >= page_count;
 

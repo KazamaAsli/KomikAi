@@ -19,7 +19,12 @@ pub trait ArchiveReader: Send + Sync {
     async fn list_files(&self, path: &Path) -> AppResult<Vec<ArchiveEntry>>;
 
     /// Extract a specific page by number (1-based) to output path
-    async fn extract_page(&self, archive_path: &Path, page_number: u32, output_path: &Path) -> AppResult<()>;
+    async fn extract_page(
+        &self,
+        archive_path: &Path,
+        page_number: u32,
+        output_path: &Path,
+    ) -> AppResult<()>;
 }
 
 /// Get the appropriate reader for a given format
@@ -27,7 +32,9 @@ pub fn get_reader(format: &str) -> AppResult<Box<dyn ArchiveReader>> {
     match format {
         "cbz" | "zip" => Ok(Box::new(ZipReader)),
         "folder" => Ok(Box::new(FolderReader)),
-        _ => Err(crate::error::AppError::UnsupportedFormat(format.to_string())),
+        _ => Err(crate::error::AppError::UnsupportedFormat(
+            format.to_string(),
+        )),
     }
 }
 
@@ -45,7 +52,8 @@ impl ArchiveReader for ZipReader {
         let mut entries = Vec::with_capacity(archive.len());
 
         for i in 0..archive.len() {
-            let entry = archive.by_index(i)
+            let entry = archive
+                .by_index(i)
                 .map_err(|e| crate::error::AppError::ArchiveError(e.to_string()))?;
 
             entries.push(ArchiveEntry {
@@ -58,18 +66,19 @@ impl ArchiveReader for ZipReader {
         Ok(entries)
     }
 
-    async fn extract_page(&self, archive_path: &Path, page_number: u32, output_path: &Path) -> AppResult<()> {
+    async fn extract_page(
+        &self,
+        archive_path: &Path,
+        page_number: u32,
+        output_path: &Path,
+    ) -> AppResult<()> {
         let file = std::fs::File::open(archive_path)?;
         let mut archive = zip::ZipArchive::new(file)
             .map_err(|e| crate::error::AppError::ArchiveError(e.to_string()))?;
 
         // List and sort entries first
         let mut entries: Vec<(usize, String)> = (0..archive.len())
-            .filter_map(|i| {
-                archive.by_index(i).ok().map(|e| {
-                    (i, e.name().to_string())
-                })
-            })
+            .filter_map(|i| archive.by_index(i).ok().map(|e| (i, e.name().to_string())))
             .filter(|(_, name)| {
                 let ext = std::path::Path::new(name)
                     .extension()
@@ -95,7 +104,8 @@ impl ArchiveReader for ZipReader {
         }
 
         let (entry_index, _) = &entries[idx];
-        let mut entry = archive.by_index(*entry_index)
+        let mut entry = archive
+            .by_index(*entry_index)
             .map_err(|e| crate::error::AppError::ArchiveError(e.to_string()))?;
 
         let mut output_file = std::fs::File::create(output_path)?;
@@ -114,13 +124,9 @@ impl ArchiveReader for FolderReader {
     async fn list_files(&self, path: &Path) -> AppResult<Vec<ArchiveEntry>> {
         let mut entries = Vec::new();
 
-        let mut dir_entries: Vec<_> = std::fs::read_dir(path)?
-            .filter_map(|e| e.ok())
-            .collect();
+        let mut dir_entries: Vec<_> = std::fs::read_dir(path)?.filter_map(|e| e.ok()).collect();
 
-        dir_entries.sort_by(|a, b| {
-            a.file_name().cmp(&b.file_name())
-        });
+        dir_entries.sort_by(|a, b| a.file_name().cmp(&b.file_name()));
 
         for entry in dir_entries {
             let meta = entry.metadata()?;
@@ -134,7 +140,12 @@ impl ArchiveReader for FolderReader {
         Ok(entries)
     }
 
-    async fn extract_page(&self, archive_path: &Path, page_number: u32, output_path: &Path) -> AppResult<()> {
+    async fn extract_page(
+        &self,
+        archive_path: &Path,
+        page_number: u32,
+        output_path: &Path,
+    ) -> AppResult<()> {
         let entries = self.list_files(archive_path).await?;
 
         // Filter image files

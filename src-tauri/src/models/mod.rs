@@ -1,6 +1,18 @@
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 
+/// Represents a request to update comic metadata
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ComicMetadataUpdate {
+    pub title: Option<String>,
+    pub author: Option<String>,
+    pub genre: Option<String>,
+    pub volume: Option<String>,
+    pub chapter: Option<String>,
+    pub language: Option<String>,
+    pub series_id: Option<Option<i64>>,
+}
+
 // ─── Series ───────────────────────────────────────────────────────────────
 
 #[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
@@ -45,6 +57,11 @@ pub struct Comic {
     pub sort_order: Option<i64>,
     pub metadata_json: Option<String>,
     pub cover_thumb_path: Option<String>,
+    pub is_favorite: bool,
+    pub file_hash: Option<String>,
+    pub volume: Option<String>,
+    pub chapter: Option<String>,
+    pub language: Option<String>,
     pub added_at: String,
     pub updated_at: String,
 }
@@ -63,6 +80,11 @@ pub struct ComicDTO {
     pub author: Option<String>,
     pub genre: Option<String>,
     pub cover_thumb_path: Option<String>,
+    pub is_favorite: bool,
+    pub file_hash: Option<String>,
+    pub volume: Option<String>,
+    pub chapter: Option<String>,
+    pub language: Option<String>,
     pub last_read_page: Option<i64>,
     pub bookmark_count: i64,
     pub added_at: String,
@@ -79,6 +101,10 @@ pub struct ComicCreate {
     pub page_count: i64,
     pub sort_order: Option<i64>,
     pub metadata_json: Option<String>,
+    pub file_hash: Option<String>,
+    pub volume: Option<String>,
+    pub chapter: Option<String>,
+    pub language: Option<String>,
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────
@@ -92,6 +118,9 @@ pub struct Page {
     pub width: Option<i64>,
     pub height: Option<i64>,
     pub file_size: Option<i64>,
+    pub filename: Option<String>,
+    pub extension: Option<String>,
+    pub relative_path: Option<String>,
     pub created_at: String,
 }
 
@@ -103,6 +132,63 @@ pub struct PageMetaDTO {
     pub width: Option<i64>,
     pub height: Option<i64>,
     pub image_hash: Option<String>,
+}
+
+// ─── Import History ───────────────────────────────────────────────────────
+
+#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+pub struct ImportHistory {
+    pub id: i64,
+    pub source_path: String,
+    pub comic_id: Option<i64>,
+    pub file_hash: Option<String>,
+    pub file_format: String,
+    pub total_pages: i64,
+    pub imported_pages: i64,
+    pub skipped_pages: i64,
+    pub corrupt_pages: i64,
+    pub file_size: Option<i64>,
+    pub status: String,
+    pub error_message: Option<String>,
+    pub started_at: String,
+    pub finished_at: Option<String>,
+    pub created_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ImportHistoryDTO {
+    pub id: i64,
+    pub source_path: String,
+    pub comic_id: Option<i64>,
+    pub comic_title: Option<String>,
+    pub file_hash: Option<String>,
+    pub file_format: String,
+    pub total_pages: i64,
+    pub imported_pages: i64,
+    pub skipped_pages: i64,
+    pub corrupt_pages: i64,
+    pub file_size: Option<i64>,
+    pub status: String,
+    pub error_message: Option<String>,
+    pub started_at: String,
+    pub finished_at: Option<String>,
+    pub created_at: String,
+}
+
+// Extend ImportProgress for detailed progress tracking
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DetailedImportProgress {
+    pub comic_id: Option<i64>,
+    pub source_path: String,
+    pub total_pages: u32,
+    pub imported_pages: u32,
+    pub skipped_pages: u32,
+    pub corrupt_pages: u32,
+    pub current_file: String,
+    pub status: ImportStatus,
+    pub elapsed_secs: f64,
+    pub estimated_remaining_secs: Option<f64>,
+    pub file_hash: Option<String>,
 }
 
 // ─── OCR Region ───────────────────────────────────────────────────────────
@@ -251,6 +337,8 @@ pub struct ImportProgress {
     pub total: u32,
     pub current_file: String,
     pub status: ImportStatus,
+    pub elapsed_secs: Option<f64>,
+    pub estimated_remaining_secs: Option<f64>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -258,6 +346,7 @@ pub enum ImportStatus {
     Scanning,
     Processing,
     Complete,
+    Cancelled,
     Error(String),
 }
 

@@ -1,11 +1,23 @@
-mod library;
-mod reader;
 mod bookmark;
+pub mod bubble;
+mod cache;
 mod history;
+pub mod import_folder;
+mod library;
+pub mod ocr;
+pub mod overlay;
+mod reader;
 mod search;
+pub mod translation;
 
-pub use library::*;
-pub use reader::*;
 pub use bookmark::*;
+pub use bubble::*;
+pub use cache::*;
 pub use history::*;
+pub use import_folder::*;
+pub use library::*;
+pub use ocr::*;
+pub use overlay::*;
+pub use reader::*;
 pub use search::*;
+pub use translation::*;

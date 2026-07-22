@@ -4,12 +4,10 @@ use crate::error::AppResult;
 
 /// Check if a comic exists by ID
 pub async fn comic_exists(db: &SqlitePool, id: i64) -> AppResult<bool> {
-    let exists: bool = sqlx::query_scalar(
-        "SELECT EXISTS(SELECT 1 FROM comics WHERE id = ?)",
-    )
-    .bind(id)
-    .fetch_one(db)
-    .await?;
+    let exists: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM comics WHERE id = ?)")
+        .bind(id)
+        .fetch_one(db)
+        .await?;
     Ok(exists)
 }
 
@@ -33,10 +31,11 @@ pub async fn cache_stats(db: &SqlitePool) -> AppResult<crate::models::CacheStats
         .await
         .unwrap_or(0);
 
-    let extracted_pages: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM pages WHERE image_hash IS NOT NULL")
-        .fetch_one(db)
-        .await
-        .unwrap_or(0);
+    let extracted_pages: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM pages WHERE image_hash IS NOT NULL")
+            .fetch_one(db)
+            .await
+            .unwrap_or(0);
 
     Ok(crate::models::CacheStats {
         ocr_cached_pages: ocr_cached,

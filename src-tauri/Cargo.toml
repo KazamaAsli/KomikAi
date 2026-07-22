@@ -40,11 +40,20 @@ thiserror = "2"
 # File I/O
 zip = { version = "2", default-features = false, features = ["deflate"] }
 
+# Image processing (thumbnails, dimensions)
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp", "avif"] }
+
+# Parallel processing
+rayon = "1"
+
 # Hashing
 blake3 = "1"
 
 # App directories
 directories = "6"
+
+# HTTP client for AI provider API calls
+reqwest = { version = "0.12", features = ["json"] }
 
 # Configuration
 config = "0.14"

@@ -11,7 +11,11 @@ pub async fn search_comics(
 ) -> AppResult<SearchResult> {
     state
         .search
-        .search(&request.query, request.limit.unwrap_or(20), request.offset.unwrap_or(0))
+        .search(
+            &request.query,
+            request.limit.unwrap_or(20),
+            request.offset.unwrap_or(0),
+        )
         .await
 }
 

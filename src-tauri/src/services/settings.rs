@@ -40,12 +40,10 @@ impl SettingsService for SettingsServiceImpl {
     }
 
     async fn get(&self, key: &str) -> AppResult<Option<String>> {
-        let value = sqlx::query_scalar::<_, String>(
-            "SELECT value FROM settings WHERE key = ?",
-        )
-        .bind(key)
-        .fetch_optional(&self.db)
-        .await?;
+        let value = sqlx::query_scalar::<_, String>("SELECT value FROM settings WHERE key = ?")
+            .bind(key)
+            .fetch_optional(&self.db)
+            .await?;
 
         Ok(value)
     }
