@@ -453,6 +453,12 @@ export const ReaderView: React.FC = () => {
     return ((currentPage - 1) / (totalPages - 1)) * 100;
   }, [currentPage, totalPages]);
 
+  // ─── Load overlay config on mount ──────────────────────────────────
+  useEffect(() => {
+    useOverlayStore.getState().loadConfig();
+    useOverlayStore.getState().loadStyle();
+  }, []);
+
   // ─── Render: No comic ───────────────────────────────────────────
 
   if (!comic) return null;
@@ -570,12 +576,6 @@ export const ReaderView: React.FC = () => {
   );
 
   // ─── Shared modals ──────────────────────────────────────────────
-
-  // ─── Load overlay config on mount ──────────────────────────────────
-  useEffect(() => {
-    useOverlayStore.getState().loadConfig();
-    useOverlayStore.getState().loadStyle();
-  }, []);
 
   const Modals = (
     <>

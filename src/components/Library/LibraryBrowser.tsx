@@ -355,10 +355,12 @@ export const LibraryBrowser: React.FC<LibraryBrowserProps> = ({ setToasts }) => 
 
   // ─── Render ─────────────────────────────────────────────────────────
 
-  if (isLoading && comics.length === 0) return <LoadingSpinner message="Loading library..." />;
-
+  // NOTE: useMemo MUST be called before any early return (Rules of Hooks)
   const languages = useMemo(() => [...new Set(comics.map(c => c.language).filter(Boolean))], [comics]) as string[];
   const fileFormats = useMemo(() => [...new Set(comics.map(c => c.file_format))], [comics]);
+
+  if (isLoading && comics.length === 0) return <LoadingSpinner message="Loading library..." />;
+
   const hasComics = comics.length > 0;
   const hasFiltered = filteredComics.length > 0;
   const hasSelection = selectedIds.size > 0;
