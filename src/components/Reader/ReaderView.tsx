@@ -457,7 +457,29 @@ export const ReaderView: React.FC = () => {
   useEffect(() => {
     useOverlayStore.getState().loadConfig();
     useOverlayStore.getState().loadStyle();
+    useOverlayStore.getState().loadImageProcessingConfig();
   }, []);
+
+  // ─── Trigger image processing when page display mode changes ───────
+  const { pageDisplayMode, processPageImage, processedImageUrl } = useOverlayStore();
+  const currentPageMeta = pages.find(p => p.page_number === currentPage);
+
+  useEffect(() => {
+    if (!comic || !currentPageMeta || pageDisplayMode === 'original') return;
+
+    const pageHash = currentPageMeta.image_hash || '';
+    
+    // Trigger processing for clean modes
+    if (pageDisplayMode === 'clean_bubble' || pageDisplayMode === 'clean_bubble_overlay') {
+      processPageImage(
+        currentPageMeta.id,
+        currentPage,
+        comic.id,
+        pageHash,
+        pageDisplayMode
+      );
+    }
+  }, [pageDisplayMode, currentPage, comic?.id]);
 
   // ─── Render: No comic ───────────────────────────────────────────
 
@@ -561,7 +583,8 @@ export const ReaderView: React.FC = () => {
     const page = pages.find(p => p.page_number === pageNumber);
     return (
       <PageView pageUrl={pageUrls.get(pageNumber) || null} pageNumber={pageNumber} pageId={page?.id || 0} totalPages={totalPages}
-        zoomMode={zoomMode} isActive={isActive} panPosition={panPosition} zoomScale={zoomScale} />
+        zoomMode={zoomMode} isActive={isActive} panPosition={panPosition} zoomScale={zoomScale}
+        processedImageUrl={pageDisplayMode !== 'original' ? processedImageUrl : null} />
     );
   };
 

@@ -138,6 +138,7 @@ export interface ImageProcessingResult {
   };
   error: string | null;
   debug_data: object | null;
+  processed_image_path: string | null;
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────
@@ -175,8 +176,9 @@ interface OverlayState {
   setPageDisplayMode: (mode: PageDisplayMode) => void;
   loadImageProcessingConfig: () => Promise<void>;
   updateImageProcessingConfig: (config: Partial<ImageProcessingConfig>) => Promise<void>;
-  processPageImage: (pageId: number, pageHash: string, displayMode: PageDisplayMode) => Promise<void>;
+  processPageImage: (pageId: number, pageNumber: number, comicId: number, pageHash: string, displayMode: PageDisplayMode) => Promise<void>;
   clearImageProcessingCache: () => Promise<void>;
+  processedImageUrl: string | null;
 }
 
 export const useOverlayStore = create<OverlayState>((set, get) => ({
@@ -194,6 +196,7 @@ export const useOverlayStore = create<OverlayState>((set, get) => ({
   imageProcessingConfig: null,
   isProcessingImage: false,
   imageProcessingResult: null,
+  processedImageUrl: null,
 
   loadOverlayData: async (pageId: number, pageWidth: number, pageHeight: number) => {
     set({ isLoading: true });
@@ -287,6 +290,8 @@ export const useOverlayStore = create<OverlayState>((set, get) => ({
   // Image Processing Actions
   setPageDisplayMode: (mode: PageDisplayMode) => {
     set({ pageDisplayMode: mode });
+    // When switching to clean modes, the ReaderView will trigger processPageImage
+    // via the useOverlayStore subscription in a useEffect
   },
 
   loadImageProcessingConfig: async () => {
@@ -310,18 +315,25 @@ export const useOverlayStore = create<OverlayState>((set, get) => ({
     }
   },
 
-  processPageImage: async (pageId: number, pageHash: string, displayMode: PageDisplayMode) => {
+  processPageImage: async (pageId: number, pageNumber: number, comicId: number, pageHash: string, displayMode: PageDisplayMode) => {
     set({ isProcessingImage: true });
     try {
       const result = await invoke<ImageProcessingResult>('process_page_image', {
         pageId,
+        pageNumber,
+        comicId,
         pageHash,
         displayMode,
       });
-      set({ imageProcessingResult: result, isProcessingImage: false });
+      let processedUrl: string | null = null;
+      if (result.processed_image_path) {
+        const { convertFileSrc } = await import('@tauri-apps/api/core');
+        processedUrl = convertFileSrc(result.processed_image_path);
+      }
+      set({ imageProcessingResult: result, isProcessingImage: false, processedImageUrl: processedUrl });
     } catch (e) {
       console.error('Failed to process page image:', e);
-      set({ isProcessingImage: false });
+      set({ imageProcessingResult: null, isProcessingImage: false, processedImageUrl: null });
     }
   },
 

@@ -2688,3 +2688,46 @@
   font-size: 12px;
   color: var(--text-secondary);
 }
+
+/* ─── Page Display Mode Selector (Phase 5.10) ────────── */
+
+.page-mode-selector {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.page-mode-selector .reader-btn {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.page-mode-selector .reader-btn-active {
+  background: rgba(139, 92, 246, 0.15);
+  color: #a78bfa;
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+/* ─── Image Processing Loading Indicator ──────────────── */
+
+.image-processing-indicator {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: #a78bfa;
+  backdrop-filter: blur(4px);
+  animation: processing-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes processing-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}

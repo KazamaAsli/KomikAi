@@ -46,7 +46,7 @@ impl MaskGenerator {
         regions: &[OverlayRegion],
         image_width: u32,
         image_height: u32,
-        padding: u32,
+        _padding: u32,
         outline_width: u32,
     ) -> GrayImage {
         let mut mask = GrayImage::new(image_width, image_height);

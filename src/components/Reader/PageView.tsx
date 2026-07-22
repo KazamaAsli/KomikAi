@@ -12,6 +12,7 @@ interface PageViewProps {
   panPosition?: { x: number; y: number };
   zoomScale?: number;
   onLoad?: () => void;
+  processedImageUrl?: string | null;
 }
 
 export const PageView: React.FC<PageViewProps> = ({
@@ -24,6 +25,7 @@ export const PageView: React.FC<PageViewProps> = ({
   panPosition = { x: 0, y: 0 },
   zoomScale = 1,
   onLoad,
+  processedImageUrl,
 }) => {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
@@ -128,7 +130,9 @@ export const PageView: React.FC<PageViewProps> = ({
     return classes.join(' ');
   }, [isActive, entering, loaded]);
 
-  if (!pageUrl) {
+  const displayUrl = processedImageUrl || pageUrl;
+
+  if (!displayUrl) {
     return (
       <div className="page-view-loading">
         <div className="page-skeleton" />
@@ -142,7 +146,7 @@ export const PageView: React.FC<PageViewProps> = ({
       <div className="page-view-error">
         <span>⚠️</span>
         <p>Failed to load page {pageNumber}</p>
-        <button className="reader-btn" onClick={() => { setError(false); if (imgRef.current) imgRef.current.src = pageUrl; }}>
+        <button className="reader-btn" onClick={() => { setError(false); if (imgRef.current) imgRef.current.src = displayUrl; }}>
           Retry
         </button>
       </div>
@@ -159,7 +163,7 @@ export const PageView: React.FC<PageViewProps> = ({
       )}
       <img
         ref={imgRef}
-        src={pageUrl}
+        src={displayUrl}
         alt={`Page ${pageNumber}`}
         style={imageStyle}
         onLoad={handleLoad}

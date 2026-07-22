@@ -95,6 +95,8 @@ pub struct ImageProcessingResult {
     pub error: Option<String>,
     /// Debug data if in debug mode
     pub debug_data: Option<ProcessingDebugData>,
+    /// Path to the processed image file (if applicable)
+    pub processed_image_path: Option<String>,
 }
 
 /// Debug data for image processing visualization
