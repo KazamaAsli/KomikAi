@@ -7,6 +7,9 @@ use crate::config::AppConfig;
 use crate::error::AppResult;
 use std::sync::atomic::AtomicBool;
 
+use crate::batch_processing::persistence::BatchPersistence;
+use crate::batch_processing::queue::QueueManager;
+use crate::batch_processing::worker::BackgroundWorker;
 use crate::image_processing::engine::ImageProcessingEngine;
 use crate::overlay::renderer::OverlayRenderer;
 use crate::services::{
@@ -52,6 +55,11 @@ pub struct AppState {
 
     // Image Processing Engine
     pub image_processing: Arc<ImageProcessingEngine>,
+
+    // Batch Processing Queue
+    pub batch_queue: Arc<QueueManager>,
+    pub batch_persistence: Arc<BatchPersistence>,
+    pub batch_worker: Arc<BackgroundWorker>,
 }
 
 impl AppState {
@@ -106,6 +114,32 @@ impl AppState {
             crate::image_processing::config::ImageProcessingConfig::default(),
         ));
 
+        // Initialize batch processing queue
+        let batch_queue = Arc::new(QueueManager::new());
+        let batch_persistence = Arc::new(BatchPersistence::new(db.clone()));
+        let batch_worker = Arc::new(BackgroundWorker::new(
+            batch_queue.clone(),
+            batch_persistence.clone(),
+        ));
+
+        // Load existing jobs from DB into memory
+        if let Ok(jobs) = batch_persistence.load_jobs().await {
+            for job in jobs {
+                let queued_job = if job.status == crate::batch_processing::JobStatus::Running {
+                    // Reset running jobs from previous session to queued
+                    crate::batch_processing::JobInfo {
+                        status: crate::batch_processing::JobStatus::Queued,
+                        started_at: None,
+                        finished_at: None,
+                        ..job
+                    }
+                } else {
+                    job
+                };
+                batch_queue.add_job(queued_job).await;
+            }
+        }
+
         Ok(Self {
             config,
             db,
@@ -125,6 +159,9 @@ impl AppState {
             translation_cancel: Arc::new(AtomicBool::new(false)),
             overlay,
             image_processing,
+            batch_queue,
+            batch_persistence,
+            batch_worker,
         })
     }
 
@@ -257,6 +294,10 @@ impl AppState {
         let _ = sqlx::raw_sql("CREATE INDEX IF NOT EXISTS idx_pages_filename ON pages(filename);")
             .execute(db)
             .await;
+
+        // Phase 5.11: Batch Processing Queue migration
+        let batch_sql = include_str!("./db/migrations/007_batch_queue.sql");
+        let _ = sqlx::raw_sql(batch_sql).execute(db).await;
 
         tracing::info!("Database migrations applied successfully");
         Ok(())

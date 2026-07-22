@@ -1,3 +1,4 @@
+mod batch;
 mod bookmark;
 pub mod bubble;
 mod cache;
@@ -11,6 +12,7 @@ mod reader;
 mod search;
 pub mod translation;
 
+pub use batch::*;
 pub use bookmark::*;
 pub use bubble::*;
 pub use cache::*;

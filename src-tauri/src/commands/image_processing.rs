@@ -47,7 +47,13 @@ pub async fn process_page_image(
     let cache_dir = Some(std::path::Path::new(&state.config.library_cache_dir));
     let result = state
         .image_processing
-        .process_page(image_bytes, page_hash, regions, display_mode.clone(), cache_dir)
+        .process_page(
+            image_bytes,
+            page_hash,
+            regions,
+            display_mode.clone(),
+            cache_dir,
+        )
         .await?;
 
     Ok(ImageProcessingResult {

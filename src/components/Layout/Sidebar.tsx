@@ -10,6 +10,7 @@ const navItems: NavItem[] = [
   { id: 'library', label: 'Library', icon: '📚' },
   { id: 'continue-reading', label: 'Continue Reading', icon: '📖' },
   { id: 'bookmarks', label: 'Bookmarks', icon: '🔖' },
+  { id: 'batch', label: 'Batch Manager', icon: '⚡' },
   { id: 'search', label: 'Search', icon: '🔍' },
   { id: 'settings', label: 'Settings', icon: '⚙️' },
 ];

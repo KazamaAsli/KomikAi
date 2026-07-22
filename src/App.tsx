@@ -11,6 +11,7 @@ import { useSettingsStore } from './stores/settingsStore';
 import { useReaderStore } from './stores/readerStore';
 import { useImportStore } from './stores/importStore';
 import { useImportProgress } from './hooks/useTauriEvent';
+import { BatchManager } from './components/BatchManager/BatchManager';
 import { LibraryBrowser } from './components/Library/LibraryBrowser';
 import type { ComicDTO, SearchResult } from './types';
 import './styles/variables.css';
@@ -544,6 +545,8 @@ const App: React.FC = () => {
         return <ContinueReadingView />;
       case 'bookmarks':
         return <BookmarksView />;
+      case 'batch':
+        return <BatchManager />;
       case 'search':
         return <SearchView />;
       case 'settings':

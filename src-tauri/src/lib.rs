@@ -1,3 +1,4 @@
+pub mod batch_processing;
 pub mod bubble_detection;
 pub mod commands;
 pub mod config;
@@ -117,6 +118,18 @@ pub async fn run() -> AppResult<()> {
             crate::commands::get_translation_stats,
             crate::commands::clear_translation_cache,
             crate::commands::update_translation_provider,
+            // Batch Processing Queue
+            crate::commands::get_queue_info,
+            crate::commands::list_queue_jobs,
+            crate::commands::add_batch_job,
+            crate::commands::start_batch_queue,
+            crate::commands::pause_batch_queue,
+            crate::commands::resume_batch_queue,
+            crate::commands::cancel_batch_job,
+            crate::commands::retry_batch_job,
+            crate::commands::clear_finished_jobs,
+            crate::commands::get_batch_job_logs,
+            crate::commands::get_batch_job_types,
             // Search & Settings
             crate::commands::search_comics,
             crate::commands::get_settings,
