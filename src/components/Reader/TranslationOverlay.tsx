@@ -169,18 +169,8 @@ export const TranslationOverlay: React.FC<TranslationOverlayProps> = ({
 }) => {
   const { overlayData, config, style, isEnabled } = useOverlayStore();
 
-  // Don't render if overlay is disabled or no data
-  if (!isEnabled || !overlayData || !config || !style) {
-    return null;
-  }
-
-  const regions = overlayData.page_overlay.regions;
-
-  if (regions.length === 0) {
-    return null;
-  }
-
   // Calculate scale factors based on zoom mode and container size
+  // NOTE: useMemo MUST be called before any early return (Rules of Hooks)
   const { scaleX, scaleY } = useMemo(() => {
     if (!containerRect) return { scaleX: zoomScale, scaleY: zoomScale };
 
@@ -208,6 +198,17 @@ export const TranslationOverlay: React.FC<TranslationOverlayProps> = ({
 
     return { scaleX: sx, scaleY: sy };
   }, [pageWidth, pageHeight, zoomMode, zoomScale, containerRect]);
+
+  // Don't render if overlay is disabled or no data
+  if (!isEnabled || !overlayData || !config || !style) {
+    return null;
+  }
+
+  const regions = overlayData.page_overlay.regions;
+
+  if (regions.length === 0) {
+    return null;
+  }
 
   return (
     <div
