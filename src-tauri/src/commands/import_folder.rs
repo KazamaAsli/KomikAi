@@ -21,27 +21,24 @@ pub async fn batch_import_folder(
         .batch_import_folder(app_handle.clone(), path, series_id, cancel_flag.clone())
         .await;
 
-    match &result {
-        Ok(comics) => {
-            // Emit final progress
-            let _ = app_handle.emit(
-                "import:progress",
-                &DetailedImportProgress {
-                    comic_id: comics.first().map(|c| c.id),
-                    source_path: String::new(),
-                    total_pages: 0,
-                    imported_pages: 0,
-                    skipped_pages: 0,
-                    corrupt_pages: 0,
-                    current_file: String::new(),
-                    status: ImportStatus::Complete,
-                    elapsed_secs: 0.0,
-                    estimated_remaining_secs: None,
-                    file_hash: None,
-                },
-            );
-        }
-        Err(_) => {}
+    if let Ok(comics) = &result {
+        // Emit final progress
+        let _ = app_handle.emit(
+            "import:progress",
+            &DetailedImportProgress {
+                comic_id: comics.first().map(|c| c.id),
+                source_path: String::new(),
+                total_pages: 0,
+                imported_pages: 0,
+                skipped_pages: 0,
+                corrupt_pages: 0,
+                current_file: String::new(),
+                status: ImportStatus::Complete,
+                elapsed_secs: 0.0,
+                estimated_remaining_secs: None,
+                file_hash: None,
+            },
+        );
     }
 
     result
@@ -62,26 +59,23 @@ pub async fn batch_import_cbz(
         .batch_import_cbz(app_handle.clone(), path, series_id, cancel_flag.clone())
         .await;
 
-    match &result {
-        Ok(comics) => {
-            let _ = app_handle.emit(
-                "import:progress",
-                &DetailedImportProgress {
-                    comic_id: comics.first().map(|c| c.id),
-                    source_path: String::new(),
-                    total_pages: 0,
-                    imported_pages: 0,
-                    skipped_pages: 0,
-                    corrupt_pages: 0,
-                    current_file: String::new(),
-                    status: ImportStatus::Complete,
-                    elapsed_secs: 0.0,
-                    estimated_remaining_secs: None,
-                    file_hash: None,
-                },
-            );
-        }
-        Err(_) => {}
+    if let Ok(comics) = &result {
+        let _ = app_handle.emit(
+            "import:progress",
+            &DetailedImportProgress {
+                comic_id: comics.first().map(|c| c.id),
+                source_path: String::new(),
+                total_pages: 0,
+                imported_pages: 0,
+                skipped_pages: 0,
+                corrupt_pages: 0,
+                current_file: String::new(),
+                status: ImportStatus::Complete,
+                elapsed_secs: 0.0,
+                estimated_remaining_secs: None,
+                file_hash: None,
+            },
+        );
     }
 
     result

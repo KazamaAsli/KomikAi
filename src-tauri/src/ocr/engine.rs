@@ -414,7 +414,7 @@ impl OcrEngine {
                 OcrRegion {
                     id: 0, // will be set by DB on insert
                     page_id,
-                    region_index: idx as i64,
+                    region_index: idx,
                     bbox_x: bx,
                     bbox_y: by,
                     bbox_width: bw,

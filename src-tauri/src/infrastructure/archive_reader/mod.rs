@@ -126,7 +126,7 @@ impl ArchiveReader for FolderReader {
 
         let mut dir_entries: Vec<_> = std::fs::read_dir(path)?.filter_map(|e| e.ok()).collect();
 
-        dir_entries.sort_by(|a, b| a.file_name().cmp(&b.file_name()));
+        dir_entries.sort_by_key(|a| a.file_name());
 
         for entry in dir_entries {
             let meta = entry.metadata()?;

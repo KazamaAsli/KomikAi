@@ -2,8 +2,10 @@ use serde::{Deserialize, Serialize};
 
 /// Inpainting backend type
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Default)]
 pub enum InpaintingBackend {
     /// Fast interpolation-based inpainting (default)
+    #[default]
     FastInterpolation,
     /// Higher quality patch-based inpainting
     PatchMatch,
@@ -11,11 +13,6 @@ pub enum InpaintingBackend {
     EdgeAware,
 }
 
-impl Default for InpaintingBackend {
-    fn default() -> Self {
-        Self::FastInterpolation
-    }
-}
 
 impl InpaintingBackend {
     pub fn as_str(&self) -> &'static str {

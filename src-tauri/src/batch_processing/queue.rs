@@ -31,6 +31,12 @@ pub struct QueueManager {
     pub(crate) command_rx: Arc<Mutex<mpsc::UnboundedReceiver<QueueCommand>>>,
 }
 
+impl Default for QueueManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl QueueManager {
     pub fn new() -> Self {
         let (tx, rx) = mpsc::unbounded_channel();

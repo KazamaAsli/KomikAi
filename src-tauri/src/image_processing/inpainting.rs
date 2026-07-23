@@ -67,14 +67,13 @@ impl InpaintingEngine {
                     (x as i64 - dx as i64, y as i64 + dy as i64),
                     (x as i64 - dx as i64, y as i64 - dy as i64),
                 ] {
-                    if sx >= 0 && sx < w as i64 && sy >= 0 && sy < h as i64 {
-                        if mask.get_pixel(sx as u32, sy as u32)[0] < 128 {
-                            let dist = (dx * dx + dy * dy) as u32;
+                    if sx >= 0 && sx < w as i64 && sy >= 0 && sy < h as i64
+                        && mask.get_pixel(sx as u32, sy as u32)[0] < 128 {
+                            let dist = (dx * dx + dy * dy);
                             if dist < min_dist {
                                 min_dist = dist;
                             }
                         }
-                    }
                 }
             }
         }
@@ -271,7 +270,7 @@ impl InpaintingEngine {
                     let edge_strength = edges.get_pixel(x, y)[0] as f64 / 255.0;
                     if edge_strength > 0.3 {
                         // Near edge: use directional interpolation
-                        let color = Self::directional_sample(&rgba, &mask, &edges, x, y, 3);
+                        let color = Self::directional_sample(&rgba, mask, &edges, x, y, 3);
                         result.put_pixel(x, y, color);
                     }
                 }

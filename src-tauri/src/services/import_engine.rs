@@ -406,7 +406,7 @@ impl ImportEngineService for ImportEngineServiceImpl {
             }
 
             let imported = imported_count.load(Ordering::SeqCst);
-            if imported % 10 == 0 || imported == total_pages {
+            if imported.is_multiple_of(10) || imported == total_pages {
                 let current_file = if page_records.is_empty() {
                     ""
                 } else {
@@ -779,7 +779,7 @@ impl ImportEngineService for ImportEngineServiceImpl {
             }
 
             let imported = imported_count.load(Ordering::SeqCst);
-            if imported % 10 == 0 || imported == total_pages {
+            if imported.is_multiple_of(10) || imported == total_pages {
                 let current_file = if page_records.is_empty() {
                     ""
                 } else {

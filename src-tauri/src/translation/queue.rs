@@ -149,12 +149,13 @@ impl TranslationQueue {
         self.is_cancelled()
     }
 
+    /// Generate a consistent epoch-seconds timestamp string
     fn now_string() -> String {
         use std::time::{SystemTime, UNIX_EPOCH};
         let now = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .unwrap_or_default();
-        format!("ts:{}", now.as_secs())
+        format!("{}", now.as_secs())
     }
 }
 

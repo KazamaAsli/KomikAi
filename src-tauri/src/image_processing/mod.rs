@@ -20,8 +20,10 @@ use serde::{Deserialize, Serialize};
 
 /// Display mode for comic page rendering
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Default)]
 pub enum PageDisplayMode {
     /// Original comic page without any modifications
+    #[default]
     Original,
     /// Translated text overlay on original page
     Overlay,
@@ -31,11 +33,6 @@ pub enum PageDisplayMode {
     CleanBubbleWithOverlay,
 }
 
-impl Default for PageDisplayMode {
-    fn default() -> Self {
-        Self::Original
-    }
-}
 
 impl PageDisplayMode {
     pub fn as_str(&self) -> &'static str {

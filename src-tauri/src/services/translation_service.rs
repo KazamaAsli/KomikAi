@@ -276,11 +276,7 @@ impl TranslationService for TranslationServiceImpl {
 
             let translation = {
                 let mut cache = self.cache.lock().await;
-                if let Some(cached) = cache.get(&cache_key) {
-                    Some(cached.clone())
-                } else {
-                    None
-                }
+                cache.get(&cache_key).map(|cached| cached.clone())
             };
 
             let result = match translation {

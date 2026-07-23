@@ -117,8 +117,11 @@ impl PreprocessPipeline {
             }
         }
 
-        // 5. Auto Rotation (placeholder)
+        // 5. Auto Rotation
+        // Note: Full auto-rotation detection requires a separate deskew library.
+        // The rotation config parameter is reserved for future implementation.
         if config.auto_rotate {
+            tracing::warn!("Auto rotation not yet implemented; skipping rotation step");
             steps.push("auto_rotate".to_string());
         }
 

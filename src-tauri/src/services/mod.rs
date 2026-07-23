@@ -19,10 +19,3 @@ pub use reader::*;
 pub use search::*;
 pub use settings::*;
 pub use translation_service::*;
-
-use sqlx::SqlitePool;
-
-/// Shared database access for services
-pub(crate) fn db_pool(pool: &SqlitePool) -> &SqlitePool {
-    pool
-}

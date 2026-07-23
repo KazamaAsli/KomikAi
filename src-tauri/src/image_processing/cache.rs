@@ -31,6 +31,12 @@ pub struct ProcessingCache {
     miss_count: u64,
 }
 
+impl Default for ProcessingCache {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl ProcessingCache {
     pub fn new() -> Self {
         Self {

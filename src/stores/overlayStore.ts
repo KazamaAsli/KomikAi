@@ -281,7 +281,7 @@ export const useOverlayStore = create<OverlayState>((set, get) => ({
   clearCache: async () => {
     try {
       await invoke<void>('clear_overlay_cache');
-      console.log('Overlay cache cleared');
+      // Cache cleared successfully
     } catch (e) {
       console.error('Failed to clear overlay cache:', e);
     }
@@ -340,7 +340,7 @@ export const useOverlayStore = create<OverlayState>((set, get) => ({
   clearImageProcessingCache: async () => {
     try {
       await invoke<void>('clear_image_processing_cache');
-      console.log('Image processing cache cleared');
+      // Image processing cache cleared successfully
     } catch (e) {
       console.error('Failed to clear image processing cache:', e);
     }

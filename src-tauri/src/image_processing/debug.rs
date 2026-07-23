@@ -5,8 +5,10 @@ use crate::image_processing::{ImageProcessingStats, ProcessingDebugData};
 
 /// Debug visualization mode
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Default)]
 pub enum DebugViewMode {
     /// Show original unprocessed image
+    #[default]
     Original,
     /// Show generated mask
     Mask,
@@ -18,11 +20,6 @@ pub enum DebugViewMode {
     SideBySide,
 }
 
-impl Default for DebugViewMode {
-    fn default() -> Self {
-        Self::Original
-    }
-}
 
 /// Debug information for image processing
 #[derive(Debug, Clone, Serialize, Deserialize)]

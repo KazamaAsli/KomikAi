@@ -151,7 +151,7 @@ impl AppConfig {
     pub fn ensure_directories(&self) -> std::io::Result<()> {
         std::fs::create_dir_all(&self.app_data_dir)?;
         std::fs::create_dir_all(
-            &self
+            self
                 .database_path
                 .parent()
                 .expect("Database path should have a parent directory"),

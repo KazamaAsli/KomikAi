@@ -2,7 +2,9 @@ use serde::{Deserialize, Serialize};
 
 /// Font weight
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Default)]
 pub enum FontWeight {
+    #[default]
     Normal,
     Bold,
     Light,
@@ -42,11 +44,6 @@ impl FontWeight {
     }
 }
 
-impl Default for FontWeight {
-    fn default() -> Self {
-        Self::Normal
-    }
-}
 
 /// Language category for font selection
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

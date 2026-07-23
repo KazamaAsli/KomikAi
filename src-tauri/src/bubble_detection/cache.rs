@@ -59,7 +59,7 @@ impl BubbleCache {
 
     /// Get cached results for a given page/ocr hash.
     pub fn get(&mut self, key: &BubbleCacheKey) -> Option<&BubblePageResult> {
-        if let Some(_) = self.cache.get(key) {
+        if self.cache.get(key).is_some() {
             // Move to front of access order
             if let Some(pos) = self.access_order.iter().position(|k| k == key) {
                 let k = self.access_order.remove(pos).unwrap();

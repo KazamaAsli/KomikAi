@@ -13,6 +13,12 @@ pub struct PageInfo {
 /// File system abstraction service
 pub struct FileService;
 
+impl Default for FileService {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl FileService {
     pub fn new() -> Self {
         Self

@@ -72,6 +72,7 @@ impl BatchLogger {
     }
 }
 
+/// Generate a consistent epoch-seconds timestamp
 fn chrono_now() -> String {
     use std::time::{SystemTime, UNIX_EPOCH};
     let now = SystemTime::now()

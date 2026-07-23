@@ -82,7 +82,7 @@ impl MaskGenerator {
         for y in 0..mask.height() {
             for x in 0..mask.width() {
                 let val = blurred.get_pixel(x, y)[0];
-                let smooth_val = if val > 20 { val.min(255) } else { 0 };
+                let smooth_val = if val > 20 { val } else { 0 };
                 feathered.put_pixel(x, y, Luma([smooth_val]));
             }
         }

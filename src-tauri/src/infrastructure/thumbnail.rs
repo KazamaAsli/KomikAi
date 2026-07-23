@@ -6,8 +6,6 @@ use crate::error::AppResult;
 
 /// Maximum thumbnail width in pixels
 const THUMB_WIDTH: u32 = 300;
-/// JPEG quality for thumbnails (1-100)
-const JPEG_QUALITY: u8 = 80;
 
 /// Generate a thumbnail from a source image path
 pub fn generate_thumbnail(source_path: &Path, output_path: &Path) -> AppResult<PathBuf> {

@@ -9,7 +9,7 @@ use std::sync::atomic::AtomicBool;
 
 use crate::batch_processing::persistence::BatchPersistence;
 use crate::batch_processing::queue::QueueManager;
-use crate::batch_processing::worker::BackgroundWorker;
+use crate::batch_processing::worker::{BackgroundWorker, JobDispatcher};
 use crate::image_processing::engine::ImageProcessingEngine;
 use crate::overlay::renderer::OverlayRenderer;
 use crate::services::{
@@ -121,6 +121,20 @@ impl AppState {
             batch_queue.clone(),
             batch_persistence.clone(),
         ));
+
+        // Configure the job dispatcher with service references
+        {
+            let dispatcher = JobDispatcher {
+                ocr_service: Some(ocr.clone() as Arc<dyn crate::services::OcrService + Send + Sync>),
+                bubble_service: Some(
+                    bubble.clone() as Arc<dyn crate::services::BubbleService + Send + Sync>
+                ),
+                translation_service: Some(translation.clone()
+                    as Arc<dyn crate::services::TranslationService + Send + Sync>),
+                image_processing: Some(image_processing.clone()),
+            };
+            batch_worker.set_dispatcher(dispatcher).await;
+        }
 
         // Load existing jobs from DB into memory
         if let Ok(jobs) = batch_persistence.load_jobs().await {

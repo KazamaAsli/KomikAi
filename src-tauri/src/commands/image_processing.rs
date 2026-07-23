@@ -165,6 +165,7 @@ async fn get_page_regions(state: &AppState, page_id: i64) -> AppResult<Vec<Overl
 
 // Database row types
 #[derive(Debug, sqlx::FromRow)]
+#[allow(dead_code)]
 struct OcrRegionRow {
     id: i64,
     page_id: i64,
@@ -180,6 +181,7 @@ struct OcrRegionRow {
 }
 
 #[derive(Debug, sqlx::FromRow)]
+#[allow(dead_code)]
 struct TranslationRow {
     id: i64,
     ocr_region_id: i64,

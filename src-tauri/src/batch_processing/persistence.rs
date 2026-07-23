@@ -204,14 +204,13 @@ impl BatchPersistence {
     }
 }
 
+/// Generate a consistent epoch-seconds timestamp
 fn chrono_now() -> String {
     use std::time::{SystemTime, UNIX_EPOCH};
     let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default();
-    let secs = now.as_secs();
-    // Simple ISO-like format
-    format!("{}", secs)
+    format!("{}", now.as_secs())
 }
 
 #[derive(Debug, sqlx::FromRow)]
@@ -240,6 +239,7 @@ struct JobRow {
 #[derive(Debug, sqlx::FromRow)]
 struct LogRow {
     id: i64,
+    #[allow(dead_code)]
     job_id: String,
     level: String,
     message: String,
