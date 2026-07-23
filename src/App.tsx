@@ -3,6 +3,8 @@ import { convertFileSrc } from '@tauri-apps/api/core';
 import { Sidebar } from './components/Layout/Sidebar';
 import { ErrorBoundary } from './components/Common/ErrorBoundary';
 import { LoadingSpinner } from './components/Common/LoadingSpinner';
+import { SplashScreen } from './components/Common/SplashScreen';
+import { AboutDialog } from './components/Common/AboutDialog';
 import { ReaderView } from './components/Reader/ReaderView';
 import { useLibraryStore } from './stores/libraryStore';
 import { useHistoryStore } from './stores/historyStore';
@@ -464,7 +466,7 @@ const SettingsView: React.FC = () => {
 
 // ─── Status Bar ───────────────────────────────────────────────────────────
 
-const StatusBar: React.FC = () => {
+const StatusBar: React.FC<{ onAboutClick?: () => void }> = ({ onAboutClick }) => {
   const { comics } = useLibraryStore();
 
   const comicCount = comics.length;
@@ -479,7 +481,16 @@ const StatusBar: React.FC = () => {
         )}
       </div>
       <div className="status-bar-right">
-        <span className="status-item">Komik AI v0.1.0</span>
+        <span
+          className="status-item"
+          onClick={onAboutClick}
+          style={{ cursor: 'pointer', transition: 'color 0.15s ease' }}
+          title="About Komik AI (Ctrl+I)"
+          onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-primary)'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
+        >
+          Komik AI v1.0.0
+        </span>
       </div>
     </div>
   );
@@ -514,6 +525,8 @@ const ToastContainer: React.FC<{
 
 const App: React.FC = () => {
   const [activeView, setActiveView] = useState('library');
+  const [showSplash, setShowSplash] = useState(true);
+  const [showAbout, setShowAbout] = useState(false);
   const { loadSettings } = useSettingsStore();
   const { comic: readingComic } = useReaderStore();
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -526,6 +539,18 @@ const App: React.FC = () => {
 
   useEffect(() => {
     loadSettings();
+  }, []);
+
+  // Keyboard shortcut for About dialog
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'i') {
+        e.preventDefault();
+        setShowAbout(prev => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   const removeToast = (id: number) => {
@@ -559,6 +584,10 @@ const App: React.FC = () => {
   // Determine if we're in the reader for sidebar visibility
   const isReaderActive = !!readingComic;
 
+  if (showSplash) {
+    return <SplashScreen onFinish={() => setShowSplash(false)} />;
+  }
+
   return (
     <ErrorBoundary>
       <div className="app-container">
@@ -567,9 +596,10 @@ const App: React.FC = () => {
           <main className={isReaderActive ? 'main-content reader-active' : 'main-content'}>
             {renderView()}
           </main>
-          {!isReaderActive && <StatusBar />}
+          {!isReaderActive && <StatusBar onAboutClick={() => setShowAbout(true)} />}
         </div>
         <ToastContainer toasts={toasts} onRemove={removeToast} />
+        {showAbout && <AboutDialog onClose={() => setShowAbout(false)} />}
       </div>
     </ErrorBoundary>
   );

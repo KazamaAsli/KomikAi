@@ -1,7 +1,10 @@
 [package]
 name = "komik-ai"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
+description = "Komik AI - Modern AI-powered comic reader with intelligent translation, OCR, and bubble detection"
+authors = ["Komik AI Team"]
+license = "MIT"
 
 [lib]
 name = "komik_ai_lib"

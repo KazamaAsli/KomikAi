@@ -59,7 +59,7 @@ impl BubbleCache {
 
     /// Get cached results for a given page/ocr hash.
     pub fn get(&mut self, key: &BubbleCacheKey) -> Option<&BubblePageResult> {
-        if self.cache.get(key).is_some() {
+        if self.cache.contains_key(key) {
             // Move to front of access order
             if let Some(pos) = self.access_order.iter().position(|k| k == key) {
                 let k = self.access_order.remove(pos).unwrap();
@@ -108,6 +108,11 @@ impl BubbleCache {
     /// Number of cached entries
     pub fn len(&self) -> usize {
         self.cache.len()
+    }
+
+    /// Returns true if the cache is empty
+    pub fn is_empty(&self) -> bool {
+        self.cache.is_empty()
     }
 }
 

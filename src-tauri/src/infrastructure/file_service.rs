@@ -142,7 +142,7 @@ pub fn get_comic_format(path: &Path) -> Option<String> {
 }
 
 /// Natural sort for filenames (001.jpg < 010.jpg < 100.jpg)
-
+///
 /// Compare two strings using natural sort order (numbers sorted numerically)
 pub fn compare_natural(a: &str, b: &str) -> std::cmp::Ordering {
     natural_sort::natural_cmp(a, b)

@@ -7,8 +7,7 @@ use crate::overlay::style::OverlayStyle;
 use crate::overlay::OverlayRegion;
 
 /// Text alignment within a bubble
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[derive(Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum TextAlignment {
     Left,
     #[default]
@@ -17,17 +16,14 @@ pub enum TextAlignment {
     Justify,
 }
 
-
 /// Vertical text alignment
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[derive(Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum VerticalAlignment {
     Top,
     #[default]
     Middle,
     Bottom,
 }
-
 
 /// Layout configuration for text rendering
 #[derive(Debug, Clone, Serialize, Deserialize)]

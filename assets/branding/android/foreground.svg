@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" fill="none">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0" y1="0" x2="108" y2="108">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="108" y2="108">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="#0F172A"/>
+  <rect width="108" height="108" rx="24" stroke="url(#primaryGrad)" stroke-width="1.5" opacity="0.3"/>
+  <path d="M54 80 C40 80 30 72 30 62 C30 52 40 44 54 44 C68 44 78 52 78 62 C78 68 72 74 66 76 L70 84 L62 80 C60 80 57 80 54 80Z" fill="url(#primaryGrad)" fill-opacity="0.10" stroke="url(#primaryGrad)" stroke-width="2"/>
+  <text x="54" y="63" text-anchor="middle" dominant-baseline="central" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="28" font-weight="800" letter-spacing="1" fill="url(#accentGrad)">AI</text>
+</svg>

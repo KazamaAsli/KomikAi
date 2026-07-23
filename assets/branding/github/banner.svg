@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" fill="none">
+  <defs>
+    <linearGradient id="bannerBg" x1="0" y1="0" x2="1280" y2="640">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="bannerPrimary" x1="0" y1="0" x2="600" y2="600">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="bannerAccent" x1="0" y1="0" x2="600" y2="600">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bannerBg)"/>
+  <!-- Decorative grid lines -->
+  <g opacity="0.03" stroke="#E2E8F0">
+    <line x1="0" y1="160" x2="1280" y2="160" strokeWidth="1"/>
+    <line x1="0" y1="320" x2="1280" y2="320" strokeWidth="1"/>
+    <line x1="0" y1="480" x2="1280" y2="480" strokeWidth="1"/>
+    <line x1="320" y1="0" x2="320" y2="640" strokeWidth="1"/>
+    <line x1="640" y1="0" x2="640" y2="640" strokeWidth="1"/>
+    <line x1="960" y1="0" x2="960" y2="640" strokeWidth="1"/>
+  </g>
+  <!-- Logo icon -->
+  <g transform="translate(80, 130)">
+    <rect x="0" y="0" width="380" height="380" rx="80" fill="#1E293B" stroke="url(#bannerAccent)" strokeWidth="1.5" opacity="0.3"/>
+    <!-- Bubble -->
+    <path d="M190 280 C130 280 80 240 80 190 C80 140 130 100 190 100 C250 100 300 140 300 190 C300 220 280 246 250 262 L262 290 L242 276 C226 280 210 280 190 280Z"
+      fill="url(#bannerPrimary)" fillOpacity="0.10" stroke="url(#bannerPrimary)" strokeWidth="3"/>
+    <!-- AI text -->
+    <text x="190" y="190" textAnchor="middle" dominantBaseline="central"
+      fontFamily="Inter, system-ui, sans-serif" fontSize="80" fontWeight="800" letterSpacing="3"
+      fill="url(#bannerAccent)">AI</text>
+  </g>
+  <!-- Brand name -->
+  <text x="520" y="240" textAnchor="start" dominantBaseline="central"
+    fontFamily="Inter, system-ui, sans-serif" fontSize="64" fontWeight="700" fill="#E2E8F0" letterSpacing="4">Komik AI</text>
+  <!-- Tagline -->
+  <text x="520" y="310" textAnchor="start" dominantBaseline="central"
+    fontFamily="Inter, system-ui, sans-serif" fontSize="24" fontWeight="500" fill="#64748B" letterSpacing="3">Read Smarter with AI</text>
+  <!-- Description -->
+  <text x="520" y="370" textAnchor="start" dominantBaseline="central"
+    fontFamily="Inter, system-ui, sans-serif" fontSize="16" fontWeight="400" fill="#475569" letterSpacing="1">AI-powered comic reader with translation, OCR & bubble detection</text>
+</svg>

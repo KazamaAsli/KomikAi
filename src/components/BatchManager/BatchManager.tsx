@@ -247,19 +247,19 @@ export const BatchManager: React.FC = () => {
             <span className="batch-summary-label">Total</span>
           </div>
           <div className="batch-summary-item">
-            <span className="batch-summary-value" style={{ color: '#60a5fa' }}>{queueInfo.running_jobs}</span>
+            <span className="batch-summary-value" style={{ color: 'var(--brand-primary-light)' }}>{queueInfo.running_jobs}</span>
             <span className="batch-summary-label">Running</span>
           </div>
           <div className="batch-summary-item">
-            <span className="batch-summary-value" style={{ color: '#fbbf24' }}>{queueInfo.queued_jobs}</span>
+            <span className="batch-summary-value" style={{ color: 'var(--color-warning)' }}>{queueInfo.queued_jobs}</span>
             <span className="batch-summary-label">Queued</span>
           </div>
           <div className="batch-summary-item">
-            <span className="batch-summary-value" style={{ color: '#4ade80' }}>{queueInfo.completed_jobs}</span>
+            <span className="batch-summary-value" style={{ color: 'var(--color-success)' }}>{queueInfo.completed_jobs}</span>
             <span className="batch-summary-label">Completed</span>
           </div>
           <div className="batch-summary-item">
-            <span className="batch-summary-value" style={{ color: '#f87171' }}>{queueInfo.failed_jobs}</span>
+            <span className="batch-summary-value" style={{ color: 'var(--color-danger)' }}>{queueInfo.failed_jobs}</span>
             <span className="batch-summary-label">Failed</span>
           </div>
           {queueInfo.average_duration_secs != null && (

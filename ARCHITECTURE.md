@@ -2,7 +2,7 @@
 
 ## Overview
 
-AI Comic Reader is a desktop application built with Tauri v2, using a Rust backend for performance-critical operations (OCR, image processing, translation) and a React/TypeScript frontend for the user interface.
+Komik AI is a desktop application built with Tauri v2, using a Rust backend for performance-critical operations (OCR, image processing, translation) and a React/TypeScript frontend for the user interface.
 
 ## Architecture Diagram
 

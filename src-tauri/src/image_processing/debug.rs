@@ -4,8 +4,7 @@ use crate::image_processing::config::InpaintingBackend;
 use crate::image_processing::{ImageProcessingStats, ProcessingDebugData};
 
 /// Debug visualization mode
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[derive(Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum DebugViewMode {
     /// Show original unprocessed image
     #[default]
@@ -19,7 +18,6 @@ pub enum DebugViewMode {
     /// Show side-by-side comparison
     SideBySide,
 }
-
 
 /// Debug information for image processing
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -67,13 +67,17 @@ impl InpaintingEngine {
                     (x as i64 - dx as i64, y as i64 + dy as i64),
                     (x as i64 - dx as i64, y as i64 - dy as i64),
                 ] {
-                    if sx >= 0 && sx < w as i64 && sy >= 0 && sy < h as i64
-                        && mask.get_pixel(sx as u32, sy as u32)[0] < 128 {
-                            let dist = (dx * dx + dy * dy);
-                            if dist < min_dist {
-                                min_dist = dist;
-                            }
+                    if sx >= 0
+                        && sx < w as i64
+                        && sy >= 0
+                        && sy < h as i64
+                        && mask.get_pixel(sx as u32, sy as u32)[0] < 128
+                    {
+                        let dist = dx * dx + dy * dy;
+                        if dist < min_dist {
+                            min_dist = dist;
                         }
+                    }
                 }
             }
         }

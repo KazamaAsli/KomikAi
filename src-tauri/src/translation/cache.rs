@@ -204,6 +204,11 @@ impl TranslationCache {
     pub fn len(&self) -> usize {
         self.cache.len()
     }
+
+    /// Returns true if the cache is empty
+    pub fn is_empty(&self) -> bool {
+        self.cache.is_empty()
+    }
 }
 
 fn chrono_now() -> String {

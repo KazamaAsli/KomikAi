@@ -19,8 +19,7 @@ pub use preprocessing::*;
 use serde::{Deserialize, Serialize};
 
 /// Display mode for comic page rendering
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[derive(Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum PageDisplayMode {
     /// Original comic page without any modifications
     #[default]
@@ -32,7 +31,6 @@ pub enum PageDisplayMode {
     /// Cleaned bubble with translation overlay
     CleanBubbleWithOverlay,
 }
-
 
 impl PageDisplayMode {
     pub fn as_str(&self) -> &'static str {

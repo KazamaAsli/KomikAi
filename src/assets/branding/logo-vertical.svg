@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0" y1="0" x2="400" y2="400">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="400" y2="400">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <linearGradient id="robotGrad" x1="0" y1="0" x2="120" y2="120">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="softShadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#2563EB" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <!-- Icon (compact) -->
+  <g transform="translate(110, 20)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="180" height="180" rx="40" fill="#0F172A"/>
+    <rect x="4" y="4" width="172" height="172" rx="36" stroke="url(#accentGrad)" stroke-width="1" opacity="0.2"/>
+    <path d="M90 140 C60 140 36 122 36 98 C36 74 60 56 90 56 C120 56 144 74 144 98 C144 112 132 124 118 132 L126 148 L110 138 C104 140 98 140 90 140Z" fill="url(#primaryGrad)" fill-opacity="0.08" stroke="url(#primaryGrad)" stroke-width="2.5"/>
+    <text x="90" y="100" text-anchor="middle" dominant-baseline="central" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="42" font-weight="800" letter-spacing="2" fill="url(#accentGrad)">AI</text>
+    <g transform="translate(130, 52)" opacity="0.8">
+      <rect x="0" y="3" width="14" height="12" rx="3" fill="url(#robotGrad)" opacity="0.85"/>
+      <circle cx="4" cy="7" r="1.5" fill="#0F172A"/>
+      <circle cx="10" cy="7" r="1.5" fill="#0F172A"/>
+      <circle cx="4" cy="7" r="0.8" fill="#06B6D4"/>
+      <circle cx="10" cy="7" r="0.8" fill="#06B6D4"/>
+      <rect x="1" y="13" width="12" height="8" rx="2" fill="url(#robotGrad)" opacity="0.65"/>
+    </g>
+    <rect x="50" y="130" width="80" height="4" rx="2" fill="#2563EB" opacity="0.3"/>
+    <rect x="58" y="138" width="64" height="4" rx="2" fill="#06B6D4" opacity="0.2"/>
+  </g>
+  <!-- Brand Name -->
+  <text x="200" y="260" text-anchor="middle" dominant-baseline="central" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="48" font-weight="700" fill="#E2E8F0" letter-spacing="6">Komik AI</text>
+  <!-- Tagline -->
+  <text x="200" y="300" text-anchor="middle" dominant-baseline="central" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="500" fill="#64748B" letter-spacing="4">Read Smarter with AI</text>
+</svg>

@@ -30,15 +30,15 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
         style={{
           width: dimension,
           height: dimension,
-          border: '3px solid var(--border-color, #e0e0e0)',
-          borderTopColor: 'var(--accent-color, #646cff)',
+          border: '3px solid var(--border-color)',
+          borderTopColor: 'var(--brand-primary)',
           borderRadius: '50%',
           animation: 'spin 0.8s linear infinite',
         }}
       />
       {message && (
         <p style={{
-          color: 'var(--text-secondary, #888)',
+          color: 'var(--text-secondary)',
           fontSize: 14,
           margin: 0,
         }}>

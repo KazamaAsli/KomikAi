@@ -103,7 +103,7 @@ impl PreprocessPipeline {
         if config.noise_reduction {
             let strength = (config.denoise_strength * 1.5).max(0.5) as f32;
             let filter_size = (strength * 2.0 + 1.0).round() as u32;
-            let filter_size = filter_size.max(3).min(7) | 1;
+            let filter_size = filter_size.clamp(3, 7) | 1;
             current = current.blur(filter_size as f32 * 0.5);
             steps.push("noise_reduction".to_string());
         }
@@ -166,8 +166,7 @@ impl PreprocessPipeline {
             let pixel = img.get_pixel(x, y)[0];
             let stretched = ((pixel as f64 - min_val as f64) * scale)
                 .round()
-                .max(0.0)
-                .min(255.0) as u8;
+                .clamp(0.0, 255.0) as u8;
             Luma([stretched])
         })
     }

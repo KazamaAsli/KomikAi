@@ -1,0 +1,23 @@
+{
+  "name": "Komik AI",
+  "short_name": "Komik AI",
+  "description": "Read Smarter with AI — A modern AI-powered comic reader",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#111827",
+  "orientation": "portrait",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

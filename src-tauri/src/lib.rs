@@ -25,7 +25,10 @@ pub async fn run() -> AppResult<()> {
     // Initialize logging
     logging::init_logging(&app_config.logging, &app_config.log_dir)?;
 
-    tracing::info!("Starting AI Comic Reader");
+    tracing::info!(
+        "Starting Komik AI v{} — Read Smarter with AI",
+        env!("CARGO_PKG_VERSION")
+    );
     tracing::debug!("Config: {:?}", app_config);
 
     // Initialize application state

@@ -276,7 +276,7 @@ impl TranslationService for TranslationServiceImpl {
 
             let translation = {
                 let mut cache = self.cache.lock().await;
-                cache.get(&cache_key).map(|cached| cached.clone())
+                cache.get(&cache_key).cloned()
             };
 
             let result = match translation {

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <rect x="32" y="32" width="960" height="960" rx="200" fill="#1E293B"/>
+  <rect x="42" y="42" width="940" height="940" rx="192" stroke="#E2E8F0" stroke-width="1.5" opacity="0.15"/>
+  <g transform="translate(362, 640)" opacity="0.5">
+    <rect x="0" y="0" width="300" height="200" rx="16" fill="#E2E8F0" opacity="0.1"/>
+    <line x1="150" y1="0" x2="150" y2="200" stroke="#E2E8F0" stroke-width="2" opacity="0.3"/>
+    <rect x="20" y="20" width="110" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+    <rect x="20" y="36" width="85" height="6" rx="3" fill="#E2E8F0" opacity="0.15"/>
+    <rect x="20" y="52" width="100" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+    <rect x="20" y="68" width="70" height="6" rx="3" fill="#E2E8F0" opacity="0.15"/>
+    <rect x="20" y="84" width="95" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+    <rect x="20" y="100" width="60" height="6" rx="3" fill="#E2E8F0" opacity="0.15"/>
+    <rect x="20" y="116" width="110" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+    <rect x="20" y="132" width="80" height="6" rx="3" fill="#E2E8F0" opacity="0.15"/>
+    <rect x="20" y="148" width="90" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+    <rect x="170" y="20" width="110" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+    <rect x="170" y="36" width="85" height="6" rx="3" fill="#E2E8F0" opacity="0.15"/>
+    <rect x="170" y="52" width="100" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+    <rect x="170" y="68" width="70" height="6" rx="3" fill="#E2E8F0" opacity="0.15"/>
+    <rect x="170" y="84" width="95" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+    <rect x="170" y="100" width="60" height="6" rx="3" fill="#E2E8F0" opacity="0.15"/>
+    <rect x="170" y="116" width="110" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+    <rect x="170" y="132" width="80" height="6" rx="3" fill="#E2E8F0" opacity="0.15"/>
+    <rect x="170" y="148" width="90" height="6" rx="3" fill="#E2E8F0" opacity="0.3"/>
+  </g>
+  <path d="M512 760 C360 760 248 668 248 552 C248 436 360 344 512 344 C664 344 776 436 776 552 C776 616 736 672 676 708 L698 782 L626 750 C592 758 552 760 512 760Z" fill="#E2E8F0" fill-opacity="0.05" stroke="#E2E8F0" stroke-width="4" opacity="0.8"/>
+  <text x="512" y="540" text-anchor="middle" dominant-baseline="central" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="216" font-weight="800" letter-spacing="8" fill="#E2E8F0" opacity="0.9">AI</text>
+  <g transform="translate(680, 340)" opacity="0.7">
+    <rect x="0" y="6" width="60" height="50" rx="12" fill="#E2E8F0" opacity="0.8"/>
+    <line x1="30" y1="0" x2="30" y2="12" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="30" cy="0" r="5" fill="#E2E8F0" opacity="0.8"/>
+    <circle cx="18" cy="24" r="5" fill="#1E293B" opacity="0.8"/>
+    <circle cx="42" cy="24" r="5" fill="#1E293B" opacity="0.8"/>
+    <circle cx="18" cy="24" r="2.5" fill="#E2E8F0"/>
+    <circle cx="42" cy="24" r="2.5" fill="#E2E8F0"/>
+    <path d="M18 38 Q30 46 42 38" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <rect x="-8" y="16" width="10" height="20" rx="5" fill="#E2E8F0" opacity="0.5"/>
+    <rect x="58" y="16" width="10" height="20" rx="5" fill="#E2E8F0" opacity="0.5"/>
+    <rect x="6" y="56" width="48" height="30" rx="8" fill="#E2E8F0" opacity="0.65"/>
+    <rect x="16" y="62" width="28" height="18" rx="4" fill="#1E293B" opacity="0.5"/>
+    <text x="30" y="74" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-size="8" fill="#E2E8F0" opacity="0.9">AI</text>
+    <rect x="-16" y="60" width="22" height="8" rx="4" fill="#E2E8F0" opacity="0.4"/>
+    <rect x="54" y="60" width="22" height="8" rx="4" fill="#E2E8F0" opacity="0.4"/>
+  </g>
+  <text x="512" y="888" text-anchor="middle" dominant-baseline="central" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="700" fill="#E2E8F0" letter-spacing="8" opacity="0.9">KOMIK AI</text>
+  <text x="512" y="945" text-anchor="middle" dominant-baseline="central" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="500" fill="#E2E8F0" letter-spacing="4" opacity="0.5">Read Smarter with AI</text>
+</svg>

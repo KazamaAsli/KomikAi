@@ -1,4 +1,25 @@
-# AI Comic Reader
+<div align="center">
+  <br/>
+  <img src="assets/branding/logo-master.svg" alt="Komik AI Logo" width="180" height="180"/>
+  <br/>
+  <h1>Komik AI</h1>
+  <p><b>Read Smarter with AI</b></p>
+  <p>
+    <b>v1.0.0</b> •
+    <a href="#features">Features</a> •
+    <a href="#installation">Installation</a> •
+    <a href="#configuration">Configuration</a> •
+    <a href="#tech-stack">Tech Stack</a> •
+    <a href="BRANDING.md">Brand Kit</a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square&color=2563EB" alt="Version"/>
+    <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square&color=22C55E" alt="License"/>
+    <img src="https://img.shields.io/badge/tauri-v2-purple?style=flat-square&color=06B6D4" alt="Tauri"/>
+    <img src="https://img.shields.io/badge/react-19-cyan?style=flat-square&color=3B82F6" alt="React"/>
+  </p>
+  <br/>
+</div>
 
 AI-powered desktop application for reading, translating, and processing comic books. Built with [Tauri v2](https://v2.tauri.app) and [React](https://react.dev).
 
@@ -50,7 +71,7 @@ The bundled application will be available in `src-tauri/target/release/bundle/`.
 src/                          # React frontend
 ├── components/               # UI components
 │   ├── BatchManager/         # Batch job management UI
-│   ├── Common/               # Shared components (ErrorBoundary, LoadingSpinner)
+│   ├── Common/               # Shared components (ErrorBoundary, SplashScreen, AboutDialog)
 │   ├── Import/               # Import dialog
 │   ├── Layout/               # App layout (Sidebar)
 │   ├── Library/              # Library browser, detail panel, context menu
@@ -115,6 +136,7 @@ Key environment variables:
 
 ## Documentation
 
+- [Brand Kit](./BRANDING.md) — Brand identity, logo usage, color palette, typography
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — System architecture and design decisions
 - [CHANGELOG.md](./CHANGELOG.md) — Version history
 - [ROADMAP.md](./ROADMAP.md) — Planned features and milestones
@@ -123,4 +145,4 @@ Key environment variables:
 
 ## License
 
-MIT
+MIT — © 2026 Komik AI

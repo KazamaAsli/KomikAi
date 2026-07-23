@@ -40,22 +40,27 @@ export class ErrorBoundary extends Component<Props, State> {
           padding: 40,
           textAlign: 'center',
         }}>
-          <h2 style={{ color: '#e74c3c', margin: '0 0 8px' }}>
+          <h2 style={{ color: 'var(--color-danger)', margin: '0 0 8px', fontFamily: 'var(--font-family)' }}>
             Something went wrong
           </h2>
-          <p style={{ color: '#888', margin: '0 0 16px', fontSize: 14 }}>
+          <p style={{ color: 'var(--text-secondary)', margin: '0 0 16px', fontSize: 14 }}>
             {this.state.error?.message || 'An unexpected error occurred'}
           </p>
           <button
             onClick={() => this.setState({ hasError: false, error: null })}
             style={{
               padding: '8px 24px',
-              borderRadius: 6,
+              borderRadius: 8,
               border: '1px solid var(--border-color)',
               background: 'var(--bg-secondary)',
               cursor: 'pointer',
               color: 'var(--text-primary)',
+              fontFamily: 'var(--font-family)',
+              fontSize: 14,
+              transition: 'all 0.15s ease',
             }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--bg-hover)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--bg-secondary)'; }}
           >
             Try Again
           </button>

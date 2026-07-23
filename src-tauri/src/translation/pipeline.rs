@@ -72,9 +72,7 @@ impl TranslationPipeline {
 
     /// Normalize a text block: trim whitespace, collapse multiple spaces, etc.
     pub fn normalize_text(&self, text: &str) -> String {
-        text.split_whitespace()
-            .collect::<Vec<&str>>()
-            .join(" ")
+        text.split_whitespace().collect::<Vec<&str>>().join(" ")
     }
 
     /// Merge related text blocks into larger groups for efficient translation.
