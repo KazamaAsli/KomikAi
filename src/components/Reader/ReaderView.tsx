@@ -2,6 +2,7 @@ import React, { useEffect, useCallback, useRef, useState, useMemo } from 'react'
 import { useReaderStore } from '../../stores/readerStore';
 import { PageView } from './PageView';
 import { OverlayModeSelector, OverlayDebugPanel, PageDisplayModeSelector } from './TranslationOverlay';
+import { MockBackendIndicator } from './MockBackendIndicator';
 import { useOverlayStore } from '../../stores/overlayStore';
 import type { Bookmark } from '../../types';
 
@@ -570,6 +571,8 @@ export const ReaderView: React.FC = () => {
       <PageDisplayModeSelector />
       <div className="reader-separator" />
       <OverlayModeSelector />
+      <div className="reader-separator" />
+      <MockBackendIndicator />
       <div className="reader-separator" />
       <button className={`reader-btn ${isFullscreen ? 'reader-btn-active' : ''}`} onClick={toggleFullscreen} title="Fullscreen (F)">⛶</button>
       <button className={`reader-btn ${!showToolbar ? 'reader-btn-active' : ''}`} onClick={() => setShowToolbar(!showToolbar)} title="Toggle Toolbar (H)">⊟</button>

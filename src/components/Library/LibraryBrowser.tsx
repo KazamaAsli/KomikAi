@@ -10,11 +10,11 @@ import { ContextMenu, type ContextMenuItem } from './ContextMenu';
 import { DetailPanel } from './DetailPanel';
 import { LoadingSpinner } from '../Common/LoadingSpinner';
 
+let toastIdCounter = 0;
+
 interface LibraryBrowserProps {
   setToasts: React.Dispatch<React.SetStateAction<Array<{ id: number; message: string; type: 'success' | 'error' | 'info' }>>>;
 }
-
-let toastIdCounter = 0;
 
 // ─── Onboarding ───────────────────────────────────────────────────────────
 
@@ -213,8 +213,6 @@ export const LibraryBrowser: React.FC<LibraryBrowserProps> = ({ setToasts }) => 
       { id: 'show-detail', label: 'Details', icon: 'ℹ️', onClick: () => { setDetailComic(comic); setShowDetail(true); } },
       { id: 'sep1', label: '', icon: '', separator: true, onClick: () => {} },
       { id: 'favorite', label: comic.is_favorite ? '★ Remove Favorite' : '☆ Add to Favorites', icon: '', onClick: () => toggleFavorite(comic.id) },
-      { id: 'refresh-meta', label: 'Refresh Metadata', icon: '🔄', disabled: true, onClick: () => {} },
-      { id: 'rebuild-thumb', label: 'Rebuild Thumbnail', icon: '🖼', disabled: true, onClick: () => {} },
       { id: 'sep2', label: '', icon: '', separator: true, onClick: () => {} },
       { id: 'remove', label: isSelected ? 'Remove Selected' : 'Remove from Library', icon: '🗑', danger: true, onClick: () => setConfirmDelete(comic) },
     ];
@@ -229,11 +227,12 @@ export const LibraryBrowser: React.FC<LibraryBrowserProps> = ({ setToasts }) => 
 
   const openInExplorer = async (path: string) => {
     try {
-      // Use Tauri shell's open API via invoke
       const { invoke } = await import('@tauri-apps/api/core');
-      await invoke('plugin:shell|open', { path });
+      // Extract parent directory
+      const parentPath = path.split(/[/\\]/).slice(0, -1).join('/') || path;
+      // Try using Tauri v2 shell plugin if available
+      await invoke('plugin:shell|open', { path: parentPath });
     } catch {
-      // Try using the open command directly as fallback
       try {
         const { invoke } = await import('@tauri-apps/api/core');
         await invoke('open_folder', { path: path.split(/[/\\]/).slice(0, -1).join('/') || path });

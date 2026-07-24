@@ -5,6 +5,7 @@ import { ErrorBoundary } from './components/Common/ErrorBoundary';
 import { LoadingSpinner } from './components/Common/LoadingSpinner';
 import { SplashScreen } from './components/Common/SplashScreen';
 import { AboutDialog } from './components/Common/AboutDialog';
+import { IconSearch } from './components/Common/Icons';
 import { ReaderView } from './components/Reader/ReaderView';
 import { useLibraryStore } from './stores/libraryStore';
 import { useHistoryStore } from './stores/historyStore';
@@ -14,6 +15,7 @@ import { useReaderStore } from './stores/readerStore';
 import { useImportStore } from './stores/importStore';
 import { useImportProgress } from './hooks/useTauriEvent';
 import { BatchManager } from './components/BatchManager/BatchManager';
+import { SettingsView } from './components/Settings/SettingsView';
 import { LibraryBrowser } from './components/Library/LibraryBrowser';
 import type { ComicDTO, SearchResult } from './types';
 import './styles/variables.css';
@@ -360,8 +362,7 @@ const SearchView: React.FC = () => {
     <div className="search-view">
       <div className="search-header">
         <h2>Search</h2>
-        <div className="search-input-wrapper">
-          <span className="search-icon">🔍</span>
+        <div className="search-input-wrapper">            <span className="search-icon"><IconSearch size={16} /></span>
           <input
             type="text"
             className="search-input"
@@ -411,55 +412,6 @@ const SearchView: React.FC = () => {
           <p>Type to search by title, author, or genre</p>
         </div>
       )}
-    </div>
-  );
-};
-
-// ─── Settings View ────────────────────────────────────────────────────────
-
-const SettingsView: React.FC = () => {
-  const { settings, loadSettings, updateSetting } = useSettingsStore();
-
-  useEffect(() => {
-    loadSettings();
-  }, []);
-
-  return (
-    <div className="bookmarks-view">
-      <div className="bookmarks-header">
-        <h2>Settings</h2>
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {Object.entries(settings).map(([key, value]) => (
-          <div
-            key={key}
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              padding: 'var(--spacing-md)',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border-color)',
-              borderRadius: 'var(--radius-md)',
-            }}
-          >
-            <span style={{ fontSize: 14 }}>{key.replace(/_/g, ' ')}</span>
-            <input
-              style={{
-                padding: '6px 10px',
-                background: 'var(--bg-secondary)',
-                border: '1px solid var(--border-color)',
-                borderRadius: 'var(--radius-sm)',
-                color: 'var(--text-primary)',
-                fontSize: 13,
-                maxWidth: 200,
-              }}
-              value={value}
-              onChange={(e) => updateSetting(key, e.target.value)}
-            />
-          </div>
-        ))}
-      </div>
     </div>
   );
 };

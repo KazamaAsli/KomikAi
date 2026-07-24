@@ -6,6 +6,7 @@ use sqlx::SqlitePool;
 
 use super::backend::{BackendInfo, MockOcrBackend, OcrBackend, OcrResult};
 use super::preprocess::{PreprocessConfig, PreprocessPipeline};
+use super::tesseract::TesseractBackend;
 use crate::error::{AppError, AppResult};
 use crate::models::OcrRegion;
 
@@ -24,8 +25,16 @@ pub struct OcrEngineConfig {
 
 impl Default for OcrEngineConfig {
     fn default() -> Self {
+        // Auto-detect the best available backend name.
+        // Uses the cached global check — does NOT create a new Tesseract instance.
+        let backend_name = if super::tesseract::is_tesseract_available() {
+            "tesseract".to_string()
+        } else {
+            "mock".to_string()
+        };
+
         Self {
-            backend_name: "mock".to_string(),
+            backend_name,
             preprocess_config: PreprocessConfig::default(),
             enable_cache: true,
             min_confidence: 0.3,
@@ -107,6 +116,23 @@ impl OcrEngine {
     /// Update preprocessing configuration
     pub fn set_preprocess_config(&mut self, config: PreprocessConfig) {
         self.config.preprocess_config = config;
+    }
+
+    /// Create the best available OCR backend.
+    ///
+    /// Selection order:
+    /// 1. TesseractBackend — if Tesseract 5.x is installed and language data is available
+    /// 2. MockOcrBackend — fallback for development/testing
+    ///
+    /// Uses a global cache for Tesseract availability — only checks once per process.
+    pub fn create_auto_backend() -> Box<dyn OcrBackend> {
+        if super::tesseract::is_tesseract_available() {
+            tracing::info!("OCR backend: TesseractOCR (production)");
+            Box::new(TesseractBackend::new())
+        } else {
+            tracing::warn!("Tesseract not available — falling back to MockOCR backend");
+            Box::new(MockOcrBackend::new())
+        }
     }
 
     /// Run OCR on a single page image.

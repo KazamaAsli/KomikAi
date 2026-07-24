@@ -28,7 +28,7 @@
 **Impact**: Low-Medium — libraries with hundreds of comics work fine.
 
 ### 6. No CBR/RAR Support
-**Status**: Planned for Phase 6
+**Status**: Planned for a future update (not yet scheduled)
 **Description**: Only CBZ (ZIP) and folder-based comics are supported. CBR (RAR) archives are not yet supported.
 **Impact**: Medium — users with CBR collections need to convert to CBZ.
 

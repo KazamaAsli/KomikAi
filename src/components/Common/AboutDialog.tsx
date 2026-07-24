@@ -100,9 +100,9 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ onClose }) => {
             textAlign: 'left',
           }}
         >
-          <AboutRow label="Version" value="1.0.0-rc1" />
-          <AboutRow label="Build" value="2026.07" />
-          <AboutRow label="Engine" value="Tauri 2 + React 18" />
+          <AboutRow label="Version" value="1.0.0" />
+          <AboutRow label="Build" value="2026.07.26" />
+          <AboutRow label="Engine" value="Tauri 2 + React 19" />
           <AboutRow label="License" value="MIT" />
         </div>
 
@@ -130,7 +130,15 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ onClose }) => {
           }}
         >
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-            © 2026 Komik AI
+            © 2026 Komik AI ·{' '}
+            <a
+              href="#"
+              onClick={(e) => { e.preventDefault(); }}
+              style={{ color: 'var(--brand-primary)', textDecoration: 'none', cursor: 'default' }}
+              title="github.com/KazamaAsli/KomikAi"
+            >
+              GitHub
+            </a>
           </span>
           <button className="reader-btn reader-btn-primary" onClick={onClose}>
             Close

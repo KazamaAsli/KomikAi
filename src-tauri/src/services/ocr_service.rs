@@ -8,8 +8,7 @@ use tokio::sync::Mutex;
 use crate::error::{AppError, AppResult};
 use crate::models::OcrRegion;
 use crate::ocr::{
-    BackendInfo, MockOcrBackend, OcrBackend, OcrComicStats, OcrEngine, OcrEngineConfig, OcrResult,
-    PreprocessConfig,
+    BackendInfo, OcrBackend, OcrComicStats, OcrEngine, OcrEngineConfig, OcrResult, PreprocessConfig,
 };
 
 /// Tauri event payload for OCR progress
@@ -71,14 +70,21 @@ pub struct OcrServiceImpl {
 }
 
 impl OcrServiceImpl {
+    /// Create a new OCR service with auto-detected backend.
+    ///
+    /// Automatically selects the best available backend:
+    /// 1. TesseractBackend (if Tesseract 5.x is installed and configured)
+    /// 2. MockOcrBackend (fallback for development/testing)
     pub fn new(db: SqlitePool, config: OcrEngineConfig) -> Self {
-        let engine = OcrEngine::new(Box::new(MockOcrBackend::new()), config, db);
+        let backend = OcrEngine::create_auto_backend();
+        let engine = OcrEngine::new(backend, config, db);
         Self {
             engine: Arc::new(Mutex::new(engine)),
             app_handle: None,
         }
     }
 
+    /// Create a new OCR service with a specific backend.
     pub fn new_with_backend(
         db: SqlitePool,
         backend: Box<dyn OcrBackend>,
@@ -105,12 +111,19 @@ impl OcrServiceImpl {
 #[async_trait::async_trait]
 impl OcrService for OcrServiceImpl {
     fn backend_info(&self) -> BackendInfo {
-        BackendInfo {
-            name: "MockOCR".to_string(),
-            version: "1.0.0".to_string(),
-            available: true,
-            supported_languages: vec!["ja".to_string(), "en".to_string()],
-            description: "Mock OCR backend for development".to_string(),
+        // Delegate to the actual engine backend — no more hardcoded MockOCR
+        if let Ok(engine) = self.engine.try_lock() {
+            engine.backend_info()
+        } else {
+            tracing::warn!("OCR engine is locked — backend_info() returning temporary fallback");
+            // Fallback if engine is briefly locked during an OCR operation
+            BackendInfo {
+                name: "Unknown".to_string(),
+                version: "0.0.0".to_string(),
+                available: false,
+                supported_languages: vec![],
+                description: "OCR engine temporarily unavailable — try again".to_string(),
+            }
         }
     }
 

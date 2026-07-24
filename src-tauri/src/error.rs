@@ -30,11 +30,11 @@ pub enum AppError {
     #[error("File I/O error: {0}")]
     IoError(String),
 
-    // --- OCR (placeholder for future) ---
+    // --- OCR Engine ---
     #[error("OCR processing failed: {0}")]
     OcrError(String),
 
-    // --- Translation (placeholder for future) ---
+    // --- Translation Engine ---
     #[error("Translation failed: {0}")]
     TranslationError(String),
 

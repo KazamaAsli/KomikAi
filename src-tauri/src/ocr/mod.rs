@@ -2,8 +2,7 @@
 ///
 /// Modular OCR system supporting multiple backends:
 /// - MockBackend: for development/testing
-/// - TesseractBackend: via tesseract-rs (requires Tesseract installed)
-/// - WindowsOcrBackend: via windows crate (Windows only)
+/// - TesseractBackend: production OCR via Tesseract 5.x (auto-detected)
 ///
 /// Architecture:
 /// ```text
@@ -16,7 +15,9 @@
 pub mod backend;
 pub mod engine;
 pub mod preprocess;
+pub mod tesseract;
 
 pub use backend::*;
 pub use engine::*;
 pub use preprocess::*;
+pub use tesseract::*;

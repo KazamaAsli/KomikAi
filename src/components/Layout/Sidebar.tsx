@@ -1,18 +1,19 @@
 import React from 'react';
+import { IconLibrary, IconContinueReading, IconBookmark, IconBatch, IconSearch, IconSettings } from '../Common/Icons';
 
 interface NavItem {
   id: string;
   label: string;
-  icon: string;
+  icon: React.ReactNode;
 }
 
 const navItems: NavItem[] = [
-  { id: 'library', label: 'Library', icon: '📚' },
-  { id: 'continue-reading', label: 'Continue Reading', icon: '📖' },
-  { id: 'bookmarks', label: 'Bookmarks', icon: '🔖' },
-  { id: 'batch', label: 'Batch Manager', icon: '⚡' },
-  { id: 'search', label: 'Search', icon: '🔍' },
-  { id: 'settings', label: 'Settings', icon: '⚙️' },
+  { id: 'library', label: 'Library', icon: <IconLibrary size={18} /> },
+  { id: 'continue-reading', label: 'Continue Reading', icon: <IconContinueReading size={18} /> },
+  { id: 'bookmarks', label: 'Bookmarks', icon: <IconBookmark size={18} /> },
+  { id: 'batch', label: 'Batch Manager', icon: <IconBatch size={18} /> },
+  { id: 'search', label: 'Search', icon: <IconSearch size={18} /> },
+  { id: 'settings', label: 'Settings', icon: <IconSettings size={18} /> },
 ];
 
 interface SidebarProps {
@@ -112,7 +113,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               letterSpacing: '0.5px',
               textTransform: 'uppercase',
             }}>
-              Comic Reader
+              Read Smarter with AI
             </span>
           </div>
         )}
@@ -165,7 +166,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }
             }}
           >
-            <span style={{ fontSize: 18, flexShrink: 0, opacity: activeView === item.id ? 1 : 0.6 }}>{item.icon}</span>
+            <span style={{ display: 'flex', flexShrink: 0, opacity: activeView === item.id ? 1 : 0.6 }}>{item.icon}</span>
             {!collapsed && <span>{item.label}</span>}
             {activeView === item.id && (
               <div

@@ -61,6 +61,9 @@ reqwest = { version = "0.12", features = ["json"] }
 # Configuration
 config = "0.14"
 
+# Dynamic library loading (for runtime Tesseract FFI, no build-time linking needed)
+libloading = "0.8"
+
 [features]
 default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
